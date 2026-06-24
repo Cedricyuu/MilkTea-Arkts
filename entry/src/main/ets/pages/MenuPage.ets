@@ -117,7 +117,7 @@ struct MenuPage {
     router.pushUrl({
       url: 'pages/DetailPage',
       params: {
-        id: item.id
+        productId: item.id
       }
     }).catch(() => {
       promptAction.showToast({

@@ -28,11 +28,13 @@ struct DetailPage {
 
   aboutToAppear(): void {
     const params = router.getParams() as DetailParams
+
     if (params.productId !== undefined) {
       this.productId = params.productId
+    } else {
+      this.productId = 1
     }
 
-    
     this.resetSpec()
     this.refreshCartMoney()
   }
@@ -211,7 +213,7 @@ struct DetailPage {
               .objectFit(ImageFit.Cover)
               .borderRadius(30)
 
-            Text(this.getCurrentProduct().tag)
+            Text(this.getCurrentProduct().tag ?? '')
               .fontSize(14)
               .fontWeight(FontWeight.Bold)
               .fontColor('#FFFFFF')
@@ -267,7 +269,7 @@ struct DetailPage {
             .width('100%')
             .margin({ top: 30 })
 
-            Text(this.getCurrentProduct().detail)
+            Text(this.getCurrentProduct().detail ?? '')
               .fontSize(15)
               .fontColor('#2B526F')
               .lineHeight(26)
