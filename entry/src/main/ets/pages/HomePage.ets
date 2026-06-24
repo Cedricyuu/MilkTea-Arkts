@@ -1,4 +1,4 @@
-import router from '@ohos.router'
+﻿import router from '@ohos.router'
 
 interface CategoryItemData {
   icon: Resource
@@ -135,7 +135,7 @@ struct HomePage {
       })
     }
     .width('100%')
-    .padding({ left: 22, right: 22, top: 34, bottom: 12 })
+    .padding({ left: 18, right: 18, top: 34, bottom: 12 })
   }
 
   @Builder
@@ -238,7 +238,7 @@ struct HomePage {
           })
       }
       .width('100%')
-      .padding({ left: 22, right: 22, top: 26, bottom: 14 })
+      .padding({ left: 18, right: 18, top: 26, bottom: 14 })
 
       Row() {
         ForEach(this.categories, (item: CategoryItemData) => {
@@ -342,7 +342,7 @@ struct HomePage {
           })
       }
       .width('100%')
-      .padding({ left: 22, right: 22, top: 26, bottom: 14 })
+      .padding({ left: 18, right: 18, top: 26, bottom: 14 })
 
       ForEach(this.recommends, (item: RecommendItemData) => {
         this.RecommendCard(item)

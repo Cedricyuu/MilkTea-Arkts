@@ -1,4 +1,4 @@
-import router from '@ohos.router'
+﻿import router from '@ohos.router'
 import promptAction from '@ohos.promptAction'
 import { AppInfo } from '../common/AppInfo';
 interface SettingItem {
@@ -107,7 +107,7 @@ struct MinePage {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#FFF7EC')
+    .backgroundColor('#EEF7FF')
   }
 
   @Builder
@@ -117,11 +117,11 @@ struct MinePage {
         Text('个人中心')
           .fontSize(28)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
 
         Text('查看会员、优惠券、积分和订单')
           .fontSize(13)
-          .fontColor('#9A7B60')
+          .fontColor('#6B8195')
           .margin({ top: 4 })
       }
       .layoutWeight(1)
@@ -130,7 +130,7 @@ struct MinePage {
       Stack({ alignContent: Alignment.Center }) {
         Text('⚙')
           .fontSize(22)
-          .fontColor('#6B4F3A')
+          .fontColor('#2B526F')
       }
       .width(46)
       .height(46)
@@ -163,7 +163,7 @@ struct MinePage {
       .width(82)
       .height(82)
       .borderRadius(41)
-      .backgroundColor('#F6E5D2')
+      .backgroundColor('#DFF0FF')
       .border({
         width: 3,
         color: '#FFFFFF'
@@ -180,21 +180,21 @@ struct MinePage {
           Text(this.userName)
             .fontSize(23)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#113B5F')
 
           Text(this.memberLevel)
             .fontSize(12)
             .fontColor('#FFFFFF')
             .fontWeight(FontWeight.Bold)
             .padding({ left: 10, right: 10, top: 4, bottom: 4 })
-            .backgroundColor('#8B5E3C')
+            .backgroundColor('#347CBF')
             .borderRadius(13)
             .margin({ left: 10 })
         }
 
         Text('欢迎回来，今天也要喝一杯喜欢的奶茶')
           .fontSize(13)
-          .fontColor('#9A7B60')
+          .fontColor('#6B8195')
           .margin({ top: 8 })
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -205,7 +205,7 @@ struct MinePage {
 
       Text('>')
         .fontSize(22)
-        .fontColor('#B8A99A')
+        .fontColor('#9AADBD')
     }
     .width('92%')
     .padding(18)
@@ -235,7 +235,7 @@ struct MinePage {
 
           Text('黄金会员 · 享专属优惠')
             .fontSize(13)
-            .fontColor('#F6D8A8')
+            .fontColor('#DFF0FF')
             .margin({ top: 6 })
         }
         .layoutWeight(1)
@@ -244,9 +244,9 @@ struct MinePage {
         Text('会员中心')
           .fontSize(13)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#6F4E37')
+          .fontColor('#347CBF')
           .padding({ left: 13, right: 13, top: 7, bottom: 7 })
-          .backgroundColor('#F6D8A8')
+          .backgroundColor('#DFF0FF')
           .borderRadius(16)
           .onClick(() => {
             this.goCoupon()
@@ -258,7 +258,7 @@ struct MinePage {
         Column() {
           Text('成长值')
             .fontSize(12)
-            .fontColor('#F6D8A8')
+            .fontColor('#DFF0FF')
 
           Text('2680')
             .fontSize(24)
@@ -272,7 +272,7 @@ struct MinePage {
         Column() {
           Text('本月权益')
             .fontSize(12)
-            .fontColor('#F6D8A8')
+            .fontColor('#DFF0FF')
 
           Text('8 项')
             .fontSize(24)
@@ -286,7 +286,7 @@ struct MinePage {
         Column() {
           Text('已下单')
             .fontSize(12)
-            .fontColor('#F6D8A8')
+            .fontColor('#DFF0FF')
 
           Text(this.paidOrders.length.toString() + ' 单')
             .fontSize(24)
@@ -303,7 +303,7 @@ struct MinePage {
     .width('92%')
     .padding(22)
     .margin({ left: 16, right: 16, top: 18 })
-    .backgroundColor('#6F4E37')
+    .backgroundColor('#347CBF')
     .borderRadius(30)
     .shadow({
       radius: 16,
@@ -340,17 +340,17 @@ struct MinePage {
         Text(value)
           .fontSize(24)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#D35400')
+          .fontColor('#347CBF')
 
         Text(unit)
           .fontSize(12)
-          .fontColor('#9A7B60')
+          .fontColor('#6B8195')
           .margin({ left: 2, top: 8 })
       }
 
       Text(title)
         .fontSize(13)
-        .fontColor('#6B4F3A')
+        .fontColor('#2B526F')
         .margin({ top: 6 })
     }
     .layoutWeight(1)
@@ -371,14 +371,14 @@ struct MinePage {
         Text('我的订单')
           .fontSize(22)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
           .layoutWeight(1)
 
         Text(this.paidOrders.length.toString() + ' 单')
           .fontSize(14)
-          .fontColor('#8B5E3C')
+          .fontColor('#347CBF')
           .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-          .backgroundColor('#F6E5D2')
+          .backgroundColor('#DFF0FF')
           .borderRadius(15)
       }
       .width('100%')
@@ -392,12 +392,12 @@ struct MinePage {
           Text('暂无已支付订单')
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#113B5F')
             .margin({ top: 12 })
 
           Text('支付完成后会在这里显示取餐号或快递号')
             .fontSize(13)
-            .fontColor('#9A7B60')
+            .fontColor('#6B8195')
             .margin({ top: 6 })
         }
         .width('100%')
@@ -431,7 +431,7 @@ struct MinePage {
           .fontWeight(FontWeight.Bold)
           .fontColor('#FFFFFF')
           .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-          .backgroundColor(item.takeWay === '到店自取' ? '#8B5E3C' : '#D35400')
+          .backgroundColor(item.takeWay === '到店自取' ? '#347CBF' : '#347CBF')
           .borderRadius(14)
 
         Blank()
@@ -446,7 +446,7 @@ struct MinePage {
       Text(item.productText)
         .fontSize(16)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#2E2118')
+        .fontColor('#113B5F')
         .margin({ top: 12 })
         .width('100%')
         .maxLines(1)
@@ -454,7 +454,7 @@ struct MinePage {
 
       Text('订单编号：' + item.orderNo)
         .fontSize(12)
-        .fontColor('#9A7B60')
+        .fontColor('#6B8195')
         .margin({ top: 6 })
         .width('100%')
 
@@ -462,13 +462,13 @@ struct MinePage {
         Row() {
           Text('取餐号')
             .fontSize(14)
-            .fontColor('#7A6251')
+            .fontColor('#6B8195')
             .layoutWeight(1)
 
           Text(item.pickupNo)
             .fontSize(24)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#D35400')
+            .fontColor('#347CBF')
         }
         .width('100%')
         .margin({ top: 12 })
@@ -476,13 +476,13 @@ struct MinePage {
         Row() {
           Text('快递号')
             .fontSize(14)
-            .fontColor('#7A6251')
+            .fontColor('#6B8195')
             .layoutWeight(1)
 
           Text(item.expressNo)
             .fontSize(16)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#D35400')
+            .fontColor('#347CBF')
         }
         .width('100%')
         .margin({ top: 12 })
@@ -491,13 +491,13 @@ struct MinePage {
       Row() {
         Text(item.createTime)
           .fontSize(12)
-          .fontColor('#9A7B60')
+          .fontColor('#6B8195')
           .layoutWeight(1)
 
         Text('实付 ￥' + item.finalMoney.toString())
           .fontSize(16)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#D35400')
+          .fontColor('#347CBF')
       }
       .width('100%')
       .margin({ top: 12 })
@@ -505,7 +505,7 @@ struct MinePage {
     .width('100%')
     .padding(14)
     .margin({ bottom: 12 })
-    .backgroundColor('#F8F4EF')
+    .backgroundColor('#DFF0FF')
     .borderRadius(20)
   }
 
@@ -516,7 +516,7 @@ struct MinePage {
         Text('我的优惠券')
           .fontSize(22)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
           .layoutWeight(1)
           .onClick(() => {
             this.goCoupon()
@@ -524,7 +524,7 @@ struct MinePage {
 
         Text('全部')
           .fontSize(14)
-          .fontColor('#8B5E3C')
+          .fontColor('#347CBF')
           .onClick(() => {
             this.goCoupon()
           })
@@ -559,11 +559,11 @@ struct MinePage {
         Text(item.title)
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
 
         Text(item.desc)
           .fontSize(12)
-          .fontColor('#9A7B60')
+          .fontColor('#6B8195')
           .margin({ top: 6 })
       }
       .layoutWeight(1)
@@ -574,13 +574,13 @@ struct MinePage {
         .fontWeight(FontWeight.Bold)
         .fontColor('#FFFFFF')
         .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-        .backgroundColor('#8B5E3C')
+        .backgroundColor('#347CBF')
         .borderRadius(16)
     }
     .width('100%')
     .padding(14)
     .margin({ bottom: 12 })
-    .backgroundColor('#F8F4EF')
+    .backgroundColor('#DFF0FF')
     .borderRadius(20)
     .onClick(() => {
       this.goCoupon()
@@ -595,11 +595,11 @@ struct MinePage {
           Text('我的积分')
             .fontSize(22)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#113B5F')
 
           Text('积分可兑换饮品券和甜品券')
             .fontSize(13)
-            .fontColor('#9A7B60')
+            .fontColor('#6B8195')
             .margin({ top: 6 })
             .onClick(() => {
               this.goCoupon()
@@ -611,14 +611,14 @@ struct MinePage {
         Text(this.points.toString())
           .fontSize(30)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#D35400')
+          .fontColor('#347CBF')
       }
       .width('100%')
 
       Row() {
         Text('签到赚积分')
           .fontSize(15)
-          .fontColor('#6B4F3A')
+          .fontColor('#2B526F')
           .layoutWeight(1)
 
         Button('立即签到')
@@ -627,7 +627,7 @@ struct MinePage {
           .fontSize(14)
           .fontWeight(FontWeight.Bold)
           .fontColor('#FFFFFF')
-          .backgroundColor('#8B5E3C')
+          .backgroundColor('#347CBF')
           .borderRadius(19)
           .onClick(() => {
             this.points += 20
@@ -637,7 +637,7 @@ struct MinePage {
       .width('100%')
       .padding(14)
       .margin({ top: 16 })
-      .backgroundColor('#F8F4EF')
+      .backgroundColor('#DFF0FF')
       .borderRadius(20)
     }
     .width('92%')
@@ -659,7 +659,7 @@ struct MinePage {
       Text('设置')
         .fontSize(22)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#2E2118')
+        .fontColor('#113B5F')
         .width('100%')
         .margin({ bottom: 12 })
 
@@ -690,17 +690,17 @@ struct MinePage {
       .width(42)
       .height(42)
       .borderRadius(21)
-      .backgroundColor('#F6E5D2')
+      .backgroundColor('#DFF0FF')
 
       Column() {
         Text(item.title)
           .fontSize(16)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
 
         Text(item.desc)
           .fontSize(12)
-          .fontColor('#9A7B60')
+          .fontColor('#6B8195')
           .margin({ top: 4 })
       }
       .layoutWeight(1)
@@ -709,7 +709,7 @@ struct MinePage {
 
       Text('>')
         .fontSize(20)
-        .fontColor('#B8A99A')
+        .fontColor('#9AADBD')
     }
     .width('100%')
     .padding({ top: 12, bottom: 12 })
@@ -726,16 +726,16 @@ struct MinePage {
     Column() {
       Text(`${AppInfo.APP_NAME} v${AppInfo.VERSION}`)
         .fontSize(12)
-        .fontColor('#9A7B60')
+        .fontColor('#6B8195')
 
       Text(AppInfo.BUILD_ID)
         .fontSize(10)
-        .fontColor('#C8B8A8')
+        .fontColor('#9AADBD')
         .margin({ top: 4 })
 
       Text(AppInfo.BUNDLE_NAME)
         .fontSize(10)
-        .fontColor('#C8B8A8')
+        .fontColor('#9AADBD')
         .margin({ top: 4 })
     }
     .width('100%')
@@ -748,7 +748,7 @@ struct MinePage {
     Row() {
       this.BottomItem($r('app.media.home'), '首页', false, 'pages/HomePage')
       this.BottomItem($r('app.media.menu'), '点单', false, 'pages/MenuPage')
-      this.BottomItem($r('app.media.cart'), '购物车', false, 'pages/MenuPage')
+      this.BottomItem($r('app.media.cart'), '购物车', false, 'pages/CartPage')
       this.BottomItem($r('app.media.mine'), '我的', true, '')
     }
     .width('100%')
@@ -758,7 +758,7 @@ struct MinePage {
   }
 
   @Builder
-  BottomItem(icon: ResourceStr, title: string, selected: boolean, pageUrl: string) {
+  BottomItem(icon: Resource, title: string, selected: boolean, pageUrl: string) {
     Column() {
       Image(icon)
         .width(24)
@@ -768,7 +768,7 @@ struct MinePage {
 
       Text(title)
         .fontSize(12)
-        .fontColor(selected ? '#6F4E37' : '#B8A99A')
+        .fontColor(selected ? '#347CBF' : '#9AADBD')
         .margin({ top: 4 })
 
     }

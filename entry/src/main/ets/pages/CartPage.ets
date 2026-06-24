@@ -1,4 +1,4 @@
-import router from '@ohos.router'
+﻿import router from '@ohos.router'
 import promptAction from '@ohos.promptAction'
 
 interface ProductInfo {
@@ -203,63 +203,12 @@ struct CartPage {
     })
   }
 
-  build() {
+    build() {
     Column() {
-      Row() {
-        Stack({ alignContent: Alignment.Center }) {
-          Text('←')
-            .fontSize(24)
-            .fontWeight(FontWeight.Bold)
-            .fontColor('#3B2A1A')
-        }
-        .width(46)
-        .height(46)
-        .borderRadius(23)
-        .backgroundColor('#FFFFFF')
-        .border({
-          width: 1,
-          color: '#E8D3BD'
-        })
-        .shadow({
-          radius: 14,
-          color: '#22000000',
-          offsetX: 0,
-          offsetY: 5
-        })
-        .onClick(() => {
-          this.goBack()
-        })
-
-        Column() {
-          Text('购物车')
-            .fontSize(25)
-            .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
-
-          Text('确认你的点单')
-            .fontSize(12)
-            .fontColor('#9A7B60')
-            .margin({ top: 2 })
-        }
-        .margin({ left: 14 })
-        .alignItems(HorizontalAlign.Start)
-
-        Blank()
-
-        Text('共' + this.cartCount.toString() + '件')
-          .fontSize(14)
-          .fontColor('#8B5E3C')
-          .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-          .backgroundColor('#F6E5D2')
-          .borderRadius(16)
-      }
-      .width('100%')
-      .height(82)
-      .padding({ left: 18, right: 18 })
-      .backgroundColor('#FFF7EC')
-
       Scroll() {
         Column() {
+          this.TopArea()
+
           if (this.getCartProducts().length === 0) {
             this.EmptyCart()
           } else {
@@ -271,27 +220,81 @@ struct CartPage {
             }, (item: CartProductInfo) => item.id.toString() + '_' + item.count.toString())
 
             this.PriceCard()
-
-            Blank()
-              .height(120)
           }
+
+          Blank()
+            .height(110)
         }
         .width('100%')
         .padding({ left: 18, right: 18, top: 14 })
       }
       .layoutWeight(1)
-      .backgroundColor('#FFF7EC')
 
       if (this.getCartProducts().length > 0) {
         this.BottomPayBar()
       }
+
+      this.BottomNav()
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#FFF7EC')
+    .backgroundColor('#EEF7FF')
   }
 
   @Builder
+  TopArea() {
+    Row() {
+      Stack({ alignContent: Alignment.Center }) {
+        Text('←')
+          .fontSize(24)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#347CBF')
+      }
+      .width(46)
+      .height(46)
+      .borderRadius(23)
+      .backgroundColor('#FFFFFF')
+      .border({
+        width: 1,
+        color: '#D8EAF7'
+      })
+      .shadow({
+        radius: 10,
+        color: '#12000000',
+        offsetX: 0,
+        offsetY: 4
+      })
+      .onClick(() => {
+        this.goBack()
+      })
+
+      Column() {
+        Text('购物车')
+          .fontSize(25)
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#113B5F')
+
+        Text('确认你的点单')
+          .fontSize(12)
+          .fontColor('#6B8195')
+          .margin({ top: 2 })
+      }
+      .margin({ left: 14 })
+      .alignItems(HorizontalAlign.Start)
+
+      Blank()
+
+      Text('共' + this.cartCount.toString() + '件')
+        .fontSize(14)
+        .fontColor('#347CBF')
+        .padding({ left: 12, right: 12, top: 6, bottom: 6 })
+        .backgroundColor('#DFF0FF')
+        .borderRadius(16)
+    }
+    .width('100%')
+    .padding({ left: 0, right: 0, top: 34, bottom: 12 })
+  }
+@Builder
   EmptyCart() {
     Column() {
       Stack({ alignContent: Alignment.Center }) {
@@ -312,12 +315,12 @@ struct CartPage {
       Text('购物车空空的')
         .fontSize(24)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#2E2118')
+        .fontColor('#113B5F')
         .margin({ top: 26 })
 
       Text('快去挑选喜欢的奶茶、咖啡和甜品吧')
         .fontSize(14)
-        .fontColor('#9A7B60')
+        .fontColor('#6B8195')
         .margin({ top: 10 })
 
       Button('去点单')
@@ -326,7 +329,7 @@ struct CartPage {
         .fontSize(17)
         .fontWeight(FontWeight.Bold)
         .fontColor('#FFFFFF')
-        .backgroundColor('#8B5E3C')
+        .backgroundColor('#347CBF')
         .borderRadius(24)
         .margin({ top: 30 })
         .onClick(() => {
@@ -345,16 +348,16 @@ struct CartPage {
         Text('温馨提示')
           .fontSize(20)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
           .margin({ bottom: 6 })
 
         Text('饮品现点现做，请尽快取餐')
           .fontSize(14)
-          .fontColor('#8B6F58')
+          .fontColor('#6B8195')
 
         Text('预计 10-15 分钟完成制作')
           .fontSize(13)
-          .fontColor('#9A7B60')
+          .fontColor('#6B8195')
           .margin({ top: 6 })
       }
       .layoutWeight(1)
@@ -365,7 +368,7 @@ struct CartPage {
         .fontColor('#FFFFFF')
         .fontWeight(FontWeight.Bold)
         .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-        .backgroundColor('#8B5E3C')
+        .backgroundColor('#347CBF')
         .borderRadius(16)
     }
     .width('100%')
@@ -386,14 +389,14 @@ struct CartPage {
       Text('已选商品')
         .fontSize(22)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#2E2118')
+        .fontColor('#113B5F')
         .layoutWeight(1)
 
       Text('清空')
         .fontSize(14)
-        .fontColor('#A36A3C')
+        .fontColor('#6B8195')
         .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-        .backgroundColor('#F6E5D2')
+        .backgroundColor('#DFF0FF')
         .borderRadius(15)
         .onClick(() => {
           this.clearCart()
@@ -411,30 +414,30 @@ struct CartPage {
         .height(88)
         .objectFit(ImageFit.Cover)
         .borderRadius(20)
-        .backgroundColor('#F2E6DA')
+        .backgroundColor('#DFF0FF')
 
       Column() {
         Row() {
           Text(item.name)
             .fontSize(17)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#113B5F')
             .layoutWeight(1)
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
 
           Text(item.category)
             .fontSize(12)
-            .fontColor('#8B5E3C')
+            .fontColor('#347CBF')
             .padding({ left: 8, right: 8, top: 4, bottom: 4 })
-            .backgroundColor('#F6E5D2')
+            .backgroundColor('#DFF0FF')
             .borderRadius(12)
         }
         .width('100%')
 
         Text(item.desc)
           .fontSize(12)
-          .fontColor('#7A6251')
+          .fontColor('#6B8195')
           .margin({ top: 6 })
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -444,7 +447,7 @@ struct CartPage {
           Text('￥' + item.price.toString())
             .fontSize(22)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#D35400')
+            .fontColor('#347CBF')
 
           Blank()
 
@@ -452,12 +455,12 @@ struct CartPage {
             Text('-')
               .fontSize(20)
               .fontWeight(FontWeight.Bold)
-              .fontColor('#8B5E3C')
+              .fontColor('#347CBF')
           }
           .width(32)
           .height(32)
           .borderRadius(16)
-          .backgroundColor('#F6E5D2')
+          .backgroundColor('#DFF0FF')
           .onClick(() => {
             this.reduceItem(item)
           })
@@ -465,7 +468,7 @@ struct CartPage {
           Text(item.count.toString())
             .fontSize(17)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#113B5F')
             .margin({ left: 12, right: 12 })
 
           Stack({ alignContent: Alignment.Center }) {
@@ -477,7 +480,7 @@ struct CartPage {
           .width(32)
           .height(32)
           .borderRadius(16)
-          .backgroundColor('#8B5E3C')
+          .backgroundColor('#347CBF')
           .onClick(() => {
             this.addItem(item)
           })
@@ -487,7 +490,7 @@ struct CartPage {
 
         Text('删除')
           .fontSize(12)
-          .fontColor('#B65A3A')
+          .fontColor('#E85D5D')
           .margin({ top: 8 })
           .onClick(() => {
             this.deleteItem(item)
@@ -516,24 +519,24 @@ struct CartPage {
       Row() {
         Text('商品数量')
           .fontSize(15)
-          .fontColor('#7A6251')
+          .fontColor('#6B8195')
           .layoutWeight(1)
 
         Text(this.cartCount.toString() + ' 件')
           .fontSize(15)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
       }
       .width('100%')
 
       Row() {
         Text('商品金额')
           .fontSize(15)
-          .fontColor('#7A6251')
+          .fontColor('#6B8195')
           .layoutWeight(1)
 
         Text('￥' + this.cartTotal.toString())
           .fontSize(15)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
       }
       .width('100%')
       .margin({ top: 12 })
@@ -541,12 +544,12 @@ struct CartPage {
       Row() {
         Text('优惠金额')
           .fontSize(15)
-          .fontColor('#7A6251')
+          .fontColor('#6B8195')
           .layoutWeight(1)
 
         Text('￥0')
           .fontSize(15)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
       }
       .width('100%')
       .margin({ top: 12 })
@@ -555,13 +558,13 @@ struct CartPage {
         Text('实付合计')
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
           .layoutWeight(1)
 
         Text('￥' + this.cartTotal.toString())
           .fontSize(26)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#D35400')
+          .fontColor('#347CBF')
       }
       .width('100%')
       .margin({ top: 18 })
@@ -585,12 +588,12 @@ struct CartPage {
       Column() {
         Text('合计')
           .fontSize(14)
-          .fontColor('#8B6F58')
+          .fontColor('#6B8195')
 
         Text('￥' + this.cartTotal.toString())
           .fontSize(28)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#D35400')
+          .fontColor('#347CBF')
           .margin({ top: 2 })
       }
       .alignItems(HorizontalAlign.Start)
@@ -603,7 +606,7 @@ struct CartPage {
         .fontSize(17)
         .fontWeight(FontWeight.Bold)
         .fontColor('#FFFFFF')
-        .backgroundColor(this.cartCount === 0 ? '#C9B8A6' : '#8B5E3C')
+        .backgroundColor(this.cartCount === 0 ? '#B8CDDC' : '#347CBF')
         .borderRadius(25)
         .onClick(() => {
           this.checkout()
@@ -620,4 +623,43 @@ struct CartPage {
       offsetY: -4
     })
   }
-}
+
+  @Builder
+  BottomNav() {
+    Row() {
+      this.BottomItem($r('app.media.home'), '首页', false, 'pages/HomePage')
+      this.BottomItem($r('app.media.menu'), '点单', false, 'pages/MenuPage')
+      this.BottomItem($r('app.media.cart'), '购物车', true, '')
+      this.BottomItem($r('app.media.mine'), '我的', false, 'pages/MinePage')
+    }
+    .width('100%')
+    .height(72)
+    .padding({ left: 8, right: 8 })
+    .backgroundColor('#FFFFFF')
+  }
+
+  @Builder
+  BottomItem(icon: Resource, title: string, selected: boolean, pageUrl: string) {
+    Column() {
+      Image(icon)
+        .width(24)
+        .height(24)
+        .objectFit(ImageFit.Contain)
+        .opacity(selected ? 1 : 0.5)
+
+      Text(title)
+        .fontSize(12)
+        .fontColor(selected ? '#347CBF' : '#9AADBD')
+        .margin({ top: 4 })
+    }
+    .layoutWeight(1)
+    .height('100%')
+    .justifyContent(FlexAlign.Center)
+    .onClick(() => {
+      if (pageUrl !== '') {
+        router.pushUrl({
+          url: pageUrl
+        })
+      }
+    })
+  }}

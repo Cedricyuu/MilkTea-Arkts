@@ -1,4 +1,4 @@
-import router from '@ohos.router'
+﻿import router from '@ohos.router'
 import promptAction from '@ohos.promptAction'
 
 interface MenuParams {
@@ -525,11 +525,11 @@ struct MenuPage {
         Text('商品菜单')
           .fontSize(26)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#183A5A')
+          .fontColor('#113B5F')
 
         Text('点击商品查看详情，点 + 选择规格')
           .fontSize(12)
-          .fontColor('#60758A')
+          .fontColor('#6B8195')
           .margin({ top: 3 })
       }
       .margin({ left: 14 })
@@ -541,7 +541,7 @@ struct MenuPage {
         .fontWeight(FontWeight.Medium)
         .fontColor('#347CBF')
         .padding({ left: 13, right: 13, top: 7, bottom: 7 })
-        .backgroundColor('#E4F0FA')
+        .backgroundColor('#DFF0FF')
         .borderRadius(18)
     }
     .width('100%')
@@ -558,7 +558,7 @@ struct MenuPage {
           Text(item.name)
             .fontSize(16)
             .fontWeight(this.currentCategory === item.name ? FontWeight.Bold : FontWeight.Medium)
-            .fontColor(this.currentCategory === item.name ? '#FFFFFF' : '#60758A')
+            .fontColor(this.currentCategory === item.name ? '#FFFFFF' : '#6B8195')
         }
         .width(72)
         .height(52)
@@ -625,7 +625,7 @@ struct MenuPage {
           Text(item.name)
             .fontSize(17)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#183A5A')
+            .fontColor('#113B5F')
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .layoutWeight(1)
@@ -636,7 +636,7 @@ struct MenuPage {
               .fontWeight(FontWeight.Medium)
               .fontColor('#347CBF')
               .padding({ left: 8, right: 8, top: 4, bottom: 4 })
-              .backgroundColor('#E4F0FA')
+              .backgroundColor('#DFF0FF')
               .borderRadius(12)
           }
         }
@@ -644,7 +644,7 @@ struct MenuPage {
 
         Text(item.desc)
           .fontSize(12)
-          .fontColor('#60758A')
+          .fontColor('#6B8195')
           .margin({ top: 6 })
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -725,17 +725,17 @@ struct MenuPage {
         .width(50)
         .height(50)
         .borderRadius(25)
-        .backgroundColor('#E4F0FA')
+        .backgroundColor('#DFF0FF')
 
         Column() {
           Text('购物车')
             .fontSize(12)
-            .fontColor('#60758A')
+            .fontColor('#6B8195')
 
           Text('已选 ' + this.cartCount.toString() + ' 件')
             .fontSize(15)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#183A5A')
+            .fontColor('#113B5F')
             .margin({ top: 3 })
         }
         .margin({ left: 10 })
@@ -750,7 +750,7 @@ struct MenuPage {
       Column() {
         Text('合计')
           .fontSize(11)
-          .fontColor('#60758A')
+          .fontColor('#6B8195')
 
         Text('￥' + this.cartTotal.toString())
           .fontSize(24)
@@ -767,7 +767,7 @@ struct MenuPage {
         .fontSize(16)
         .fontWeight(FontWeight.Bold)
         .fontColor('#FFFFFF')
-        .backgroundColor(this.cartCount === 0 ? '#B8C7D6' : '#347CBF')
+        .backgroundColor(this.cartCount === 0 ? '#B8CDDC' : '#347CBF')
         .borderRadius(24)
         .onClick(() => {
           this.checkout()
@@ -808,12 +808,12 @@ struct MenuPage {
         Text('选择规格')
           .fontSize(23)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#183A5A')
+          .fontColor('#113B5F')
           .layoutWeight(1)
 
         Text('×')
           .fontSize(26)
-          .fontColor('#60758A')
+          .fontColor('#6B8195')
           .onClick(() => {
             this.closeSpecSheet()
           })
@@ -832,13 +832,13 @@ struct MenuPage {
           Text(this.getSelectedProduct().name)
             .fontSize(20)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#183A5A')
+            .fontColor('#113B5F')
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
 
           Text(this.getSelectedProduct().desc)
             .fontSize(13)
-            .fontColor('#60758A')
+            .fontColor('#6B8195')
             .margin({ top: 6 })
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -873,7 +873,7 @@ struct MenuPage {
         Text('温度')
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#183A5A')
+          .fontColor('#113B5F')
           .margin({ top: 18 })
           .width('100%')
 
@@ -888,7 +888,7 @@ struct MenuPage {
         Text('糖度')
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#183A5A')
+          .fontColor('#113B5F')
           .margin({ top: 18 })
           .width('100%')
 
@@ -902,7 +902,7 @@ struct MenuPage {
       } else {
         Text('该商品无需选择温度和糖度')
           .fontSize(14)
-          .fontColor('#60758A')
+          .fontColor('#6B8195')
           .width('100%')
           .padding(14)
           .margin({ top: 18 })
@@ -915,11 +915,11 @@ struct MenuPage {
           Text('数量')
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#183A5A')
+            .fontColor('#113B5F')
 
           Text(this.getSelectedSpecText())
             .fontSize(12)
-            .fontColor('#60758A')
+            .fontColor('#6B8195')
             .margin({ top: 5 })
         }
         .layoutWeight(1)
@@ -934,7 +934,7 @@ struct MenuPage {
         .width(34)
         .height(34)
         .borderRadius(17)
-        .backgroundColor('#E4F0FA')
+        .backgroundColor('#DFF0FF')
         .onClick(() => {
           this.reduceSelectedCount()
         })
@@ -942,7 +942,7 @@ struct MenuPage {
         Text(this.selectedCount.toString())
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#183A5A')
+          .fontColor('#113B5F')
           .margin({ left: 14, right: 14 })
 
         Stack({ alignContent: Alignment.Center }) {
@@ -986,10 +986,10 @@ struct MenuPage {
     Text(title)
       .fontSize(14)
       .fontWeight(this.selectedTemperature === title ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.selectedTemperature === title ? '#FFFFFF' : '#60758A')
+      .fontColor(this.selectedTemperature === title ? '#FFFFFF' : '#6B8195')
       .padding({ left: 16, right: 16, top: 9, bottom: 9 })
       .margin({ right: 10, bottom: 10 })
-      .backgroundColor(this.selectedTemperature === title ? '#347CBF' : '#E4F0FA')
+      .backgroundColor(this.selectedTemperature === title ? '#347CBF' : '#DFF0FF')
       .borderRadius(18)
       .onClick(() => {
         this.selectedTemperature = title
@@ -1001,10 +1001,10 @@ struct MenuPage {
     Text(title)
       .fontSize(14)
       .fontWeight(this.selectedSugar === title ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.selectedSugar === title ? '#FFFFFF' : '#60758A')
+      .fontColor(this.selectedSugar === title ? '#FFFFFF' : '#6B8195')
       .padding({ left: 16, right: 16, top: 9, bottom: 9 })
       .margin({ right: 10, bottom: 10 })
-      .backgroundColor(this.selectedSugar === title ? '#347CBF' : '#E4F0FA')
+      .backgroundColor(this.selectedSugar === title ? '#347CBF' : '#DFF0FF')
       .borderRadius(18)
       .onClick(() => {
         this.selectedSugar = title
@@ -1034,7 +1034,7 @@ struct MenuPage {
         Text('购物车')
           .fontSize(24)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#183A5A')
+          .fontColor('#113B5F')
           .layoutWeight(1)
 
         if (this.cartCount > 0) {
@@ -1042,7 +1042,7 @@ struct MenuPage {
             .fontSize(14)
             .fontColor('#E85D5D')
             .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-            .backgroundColor('#E4F0FA')
+            .backgroundColor('#DFF0FF')
             .borderRadius(15)
             .margin({ right: 12 })
             .onClick(() => {
@@ -1052,7 +1052,7 @@ struct MenuPage {
 
         Text('×')
           .fontSize(26)
-          .fontColor('#60758A')
+          .fontColor('#6B8195')
           .onClick(() => {
             this.showCartSheet = false
           })
@@ -1094,12 +1094,12 @@ struct MenuPage {
       Text('购物车空空的')
         .fontSize(22)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#183A5A')
+        .fontColor('#113B5F')
         .margin({ top: 16 })
 
       Text('先选择喜欢的咖啡、茶饮、轻食吧')
         .fontSize(13)
-        .fontColor('#60758A')
+        .fontColor('#6B8195')
         .margin({ top: 8 })
     }
     .width('100%')
@@ -1121,7 +1121,7 @@ struct MenuPage {
           Text(item.name)
             .fontSize(16)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#183A5A')
+            .fontColor('#113B5F')
             .layoutWeight(1)
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -1135,7 +1135,7 @@ struct MenuPage {
 
         Text(this.getSpecText(item))
           .fontSize(12)
-          .fontColor('#60758A')
+          .fontColor('#6B8195')
           .margin({ top: 5 })
 
         Row() {
@@ -1148,7 +1148,7 @@ struct MenuPage {
           .width(30)
           .height(30)
           .borderRadius(15)
-          .backgroundColor('#E4F0FA')
+          .backgroundColor('#DFF0FF')
           .onClick(() => {
             this.reduceCartItem(item)
           })
@@ -1156,7 +1156,7 @@ struct MenuPage {
           Text(item.count.toString())
             .fontSize(16)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#183A5A')
+            .fontColor('#113B5F')
             .margin({ left: 12, right: 12 })
 
           Stack({ alignContent: Alignment.Center }) {
@@ -1208,7 +1208,7 @@ struct MenuPage {
       Column() {
         Text('合计 ' + this.cartCount.toString() + ' 件')
           .fontSize(13)
-          .fontColor('#60758A')
+          .fontColor('#6B8195')
 
         Text('￥' + this.cartTotal.toString())
           .fontSize(27)
@@ -1226,7 +1226,7 @@ struct MenuPage {
         .fontSize(17)
         .fontWeight(FontWeight.Bold)
         .fontColor('#FFFFFF')
-        .backgroundColor(this.cartCount === 0 ? '#B8C7D6' : '#347CBF')
+        .backgroundColor(this.cartCount === 0 ? '#B8CDDC' : '#347CBF')
         .borderRadius(24)
         .onClick(() => {
           this.checkout()
