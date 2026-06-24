@@ -15,6 +15,12 @@ interface RecommendItemData {
   category: string
 }
 
+interface QuickActionData {
+  image: Resource
+  title: string
+  subtitle: string
+}
+
 @Entry
 @Component
 struct HomePage {
@@ -26,35 +32,32 @@ struct HomePage {
   ]
 
   private recommends: RecommendItemData[] = [
-    { id: 1, image: $r('app.media.product1'), name: '珍珠奶茶', desc: '经典奶茶，香浓顺滑', price: 18, category: 'milkTea' },
-    { id: 9, image: $r('app.media.product9'), name: '黑糖珍珠奶茶', desc: '黑糖香甜，奶茶顺滑', price: 20, category: 'milkTea' },
-    { id: 7, image: $r('app.media.product7'), name: '芋泥波波奶茶', desc: '芋泥绵密，波波软糯', price: 21, category: 'milkTea' },
-    { id: 8, image: $r('app.media.product8'), name: '茉莉奶绿', desc: '茉莉清香，奶味顺滑', price: 19, category: 'milkTea' },
-    { id: 10, image: $r('app.media.product10'), name: '奥利奥奶茶', desc: '奥利奥碎，奶香浓郁', price: 19, category: 'milkTea' },
-    { id: 11, image: $r('app.media.product11'), name: '抹茶红豆奶茶', desc: '抹茶清香，红豆绵密', price: 21, category: 'milkTea' },
+    { id: 1, image: $r('app.media.product5'), name: '标准美式', desc: '经典美式，清爽提神', price: 16, category: '大师咖啡' },
+    { id: 3, image: $r('app.media.product12'), name: '原味拿铁', desc: '经典拿铁，奶香顺滑', price: 19, category: '大师咖啡' },
+    { id: 4, image: $r('app.media.product4'), name: '生椰拿铁', desc: '椰香浓郁，咖啡顺滑', price: 20, category: '大师咖啡' },
+    { id: 6, image: $r('app.media.product6'), name: '花魁·美式', desc: '单一产地，花香馥郁', price: 22, category: 'SOE小黑杯' },
+    { id: 10, image: $r('app.media.product10'), name: '闪光橙橙冰萃', desc: '橙香闪耀，冰爽激爽', price: 20, category: '果咖冰萃' },
+    { id: 14, image: $r('app.media.product14'), name: '轻轻茉莉·轻乳茶', desc: '茉莉清香，轻乳顺滑', price: 18, category: '小鹿茶' },
+    { id: 19, image: $r('app.media.product19'), name: '抹茶瑞纳冰', desc: '抹茶浓郁，冰沙绵密', price: 24, category: '瑞纳冰' },
+    { id: 27, image: $r('app.media.product27'), name: '半熟芝士', desc: '芝士浓郁，入口即化', price: 22, category: '甜品零食' }
+  ]
 
-    { id: 2, image: $r('app.media.product2'), name: '鲜果百香绿茶', desc: '百香果香，绿茶清爽', price: 20, category: 'fruitTea' },
-    { id: 26, image: $r('app.media.product26'), name: '杨枝甘露', desc: '芒果清甜，椰香浓郁', price: 20, category: 'fruitTea' },
-    { id: 6, image: $r('app.media.product6'), name: '葡萄多多', desc: '葡萄果香，酸甜清爽', price: 22, category: 'fruitTea' },
-    { id: 21, image: $r('app.media.product21'), name: '满杯百香果', desc: '百香果香，酸甜开胃', price: 22, category: 'fruitTea' },
-    { id: 22, image: $r('app.media.product22'), name: '蜜桃乌龙茶', desc: '蜜桃清甜，乌龙茶香', price: 20, category: 'fruitTea' },
-    { id: 23, image: $r('app.media.product23'), name: '柠檬茉莉茶', desc: '柠檬清爽，茉莉茶香', price: 18, category: 'fruitTea' },
-    { id: 24, image: $r('app.media.product24'), name: '葡萄芝士茶', desc: '葡萄清甜，芝士绵密', price: 24, category: 'fruitTea' },
-    { id: 25, image: $r('app.media.product25'), name: '西瓜冰茶', desc: '西瓜清甜，冰爽解渴', price: 19, category: 'fruitTea' },
-
-    { id: 4, image: $r('app.media.product4'), name: '生椰拿铁', desc: '椰香浓郁，咖啡顺滑', price: 20, category: 'coffee' },
-    { id: 12, image: $r('app.media.product12'), name: '经典拿铁', desc: '咖啡醇香，奶香顺滑', price: 18, category: 'coffee' },
-    { id: 13, image: $r('app.media.product13'), name: '卡布奇诺', desc: '奶泡绵密，咖啡香醇', price: 19, category: 'coffee' },
-    { id: 14, image: $r('app.media.product14'), name: '摩卡咖啡', desc: '巧克力香，咖啡浓郁', price: 21, category: 'coffee' },
-    { id: 15, image: $r('app.media.product15'), name: '焦糖玛奇朵', desc: '焦糖香甜，奶泡顺滑', price: 22, category: 'coffee' },
-    { id: 5, image: $r('app.media.product5'), name: '冰美式', desc: '清爽提神，咖啡香浓', price: 16, category: 'coffee' },
-
-    { id: 3, image: $r('app.media.product3'), name: '草莓奶油蛋糕', desc: '草莓酸甜，奶油细腻', price: 22, category: 'dessert' },
-    { id: 16, image: $r('app.media.product16'), name: '提拉米苏', desc: '咖啡香气，奶酪绵密', price: 28, category: 'dessert' },
-    { id: 17, image: $r('app.media.product17'), name: '芒果布丁', desc: '芒果香甜，口感嫩滑', price: 18, category: 'dessert' },
-    { id: 18, image: $r('app.media.product18'), name: '巧克力慕斯', desc: '巧克力浓郁，慕斯细腻', price: 24, category: 'dessert' },
-    { id: 19, image: $r('app.media.product19'), name: '原味芝士蛋糕', desc: '芝士浓郁，口感绵密', price: 22, category: 'dessert' },
-    { id: 20, image: $r('app.media.product20'), name: '奶油泡芙', desc: '外皮酥软，奶油香甜', price: 16, category: 'dessert' }
+  private quickActions: QuickActionData[] = [
+    {
+      image: $r('app.media.ChatGPT1'),
+      title: '到店取',
+      subtitle: '附近门店 即刻取餐'
+    },
+    {
+      image: $r('app.media.ChatGPT2'),
+      title: '幸运送',
+      subtitle: '热饮冷饮 火速送达'
+    },
+    {
+      image: $r('app.media.ChatGPT3'),
+      title: '即享咖啡',
+      subtitle: '新品福利 随心享'
+    }
   ]
 
   private goProductBuy(productId: number): void {
@@ -72,6 +75,7 @@ struct HomePage {
         Column() {
           this.TopArea()
           this.BannerArea()
+          this.QuickActions()
           this.CategoryArea()
           this.ActivityArea()
           this.RecommendArea()
@@ -94,7 +98,7 @@ struct HomePage {
   TopArea() {
     Row() {
       Column() {
-        Text('Milk Tea')
+        Text('瑞喜咖啡')
           .fontSize(30)
           .fontWeight(FontWeight.Bold)
           .fontColor('#113B5F')
@@ -172,6 +176,46 @@ struct HomePage {
     .interval(3000)
     .indicator(true)
     .loop(true)
+  }
+
+  @Builder
+  QuickActions() {
+    Row() {
+      ForEach(this.quickActions, (item: QuickActionData) => {
+        Column() {
+          Image(item.image)
+            .width(56)
+            .height(56)
+            .objectFit(ImageFit.Contain)
+            .borderRadius(16)
+
+          Text(item.title)
+            .fontSize(15)
+            .fontWeight(FontWeight.Bold)
+            .fontColor('#113B5F')
+            .margin({ top: 10 })
+
+          Text(item.subtitle)
+            .fontSize(11)
+            .fontColor('#6B8195')
+            .margin({ top: 4 })
+        }
+        .padding({ top: 16, bottom: 16 })
+        .borderRadius(20)
+        .backgroundColor('#FFFFFF')
+        .layoutWeight(1)
+        .alignItems(HorizontalAlign.Center)
+        .shadow({
+          radius: 8,
+          color: '#10000000',
+          offsetX: 0,
+          offsetY: 3
+        })
+      }, (item: QuickActionData) => item.title)
+    }
+    .width('92%')
+    .justifyContent(FlexAlign.SpaceBetween)
+    .margin({ left: 16, right: 16, top: 16 })
   }
 
   @Builder
