@@ -1,14 +1,14 @@
 import router from '@ohos.router'
 
 interface CategoryItemData {
-  icon: ResourceStr
+  icon: Resource
   title: string
   category: string
 }
 
 interface RecommendItemData {
   id: number
-  image: ResourceStr
+  image: Resource
   name: string
   desc: string
   price: number
@@ -87,7 +87,7 @@ struct HomePage {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#F8F4EF')
+    .backgroundColor('#EEF7FF')
   }
 
   @Builder
@@ -97,19 +97,21 @@ struct HomePage {
         Text('Milk Tea')
           .fontSize(30)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#3B2517')
+          .fontColor('#113B5F')
 
         Text('今天想喝点什么？')
           .fontSize(15)
-          .fontColor('#9B7A5E')
+          .fontColor('#6B8195')
           .margin({ top: 4 })
       }
       .layoutWeight(1)
       .alignItems(HorizontalAlign.Start)
 
       Row() {
-        Text('🔍')
-          .fontSize(20)
+        Image($r('app.media.search'))
+          .width(22)
+          .height(22)
+          .objectFit(ImageFit.Contain)
       }
       .width(46)
       .height(46)
@@ -179,12 +181,12 @@ struct HomePage {
         Text('饮品分类')
           .fontSize(22)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#3B2517')
+          .fontColor('#113B5F')
           .layoutWeight(1)
 
         Text('全部')
           .fontSize(14)
-          .fontColor('#9B7A5E')
+          .fontColor('#6B8195')
           .onClick(() => {
             router.pushUrl({
               url: 'pages/MenuPage'
@@ -206,7 +208,7 @@ struct HomePage {
   }
 
   @Builder
-  CategoryItem(icon: ResourceStr, title: string, category: string) {
+  CategoryItem(icon: Resource, title: string, category: string) {
     Column() {
       Image(icon)
         .width(46)
@@ -215,7 +217,7 @@ struct HomePage {
 
       Text(title)
         .fontSize(14)
-        .fontColor('#3B2517')
+        .fontColor('#113B5F')
         .margin({ top: 8 })
     }
     .width(76)
@@ -246,11 +248,11 @@ struct HomePage {
         Text('新人优惠券')
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#3B2517')
+          .fontColor('#113B5F')
 
         Text('登录账号后可领取下单立减 8 元')
           .fontSize(13)
-          .fontColor('#8A6B52')
+          .fontColor('#6B8195')
           .margin({ top: 6 })
       }
       .layoutWeight(1)
@@ -261,13 +263,13 @@ struct HomePage {
         .fontColor('#FFFFFF')
         .fontWeight(FontWeight.Bold)
         .padding({ left: 18, right: 18, top: 8, bottom: 8 })
-        .backgroundColor('#6F4E37')
+        .backgroundColor('#347CBF')
         .borderRadius(18)
     }
     .width('92%')
     .padding(18)
     .margin({ left: 16, right: 16, top: 24 })
-    .backgroundColor('#F6D8A8')
+    .backgroundColor('#DFF0FF')
     .borderRadius(26)
     .onClick(() => {
       router.pushUrl({
@@ -283,12 +285,12 @@ struct HomePage {
         Text('热门推荐')
           .fontSize(22)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#3B2517')
+          .fontColor('#113B5F')
           .layoutWeight(1)
 
         Text('更多')
           .fontSize(14)
-          .fontColor('#9B7A5E')
+          .fontColor('#6B8195')
           .onClick(() => {
             router.pushUrl({
               url: 'pages/MenuPage'
@@ -312,7 +314,7 @@ struct HomePage {
         .height(94)
         .borderRadius(22)
         .objectFit(ImageFit.Cover)
-        .backgroundColor('#F2E6DA')
+        .backgroundColor('#DFF0FF')
         .onClick(() => {
           this.goProductBuy(item.id)
         })
@@ -322,28 +324,28 @@ struct HomePage {
           Text(item.name)
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#3B2517')
+            .fontColor('#113B5F')
             .layoutWeight(1)
 
           Text('推荐')
             .fontSize(12)
             .fontColor('#FFFFFF')
             .padding({ left: 9, right: 9, top: 4, bottom: 4 })
-            .backgroundColor('#C68A4A')
+            .backgroundColor('#347CBF')
             .borderRadius(12)
         }
         .width('100%')
 
         Text(item.desc)
           .fontSize(13)
-          .fontColor('#9B7A5E')
+          .fontColor('#6B8195')
           .margin({ top: 10 })
 
         Row() {
           Text('¥' + item.price.toString())
             .fontSize(24)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#D05A2A')
+            .fontColor('#347CBF')
             .layoutWeight(1)
 
           Text('+')
@@ -353,7 +355,7 @@ struct HomePage {
             .width(44)
             .height(44)
             .textAlign(TextAlign.Center)
-            .backgroundColor('#6F4E37')
+            .backgroundColor('#347CBF')
             .borderRadius(22)
             .onClick(() => {
               this.goProductBuy(item.id)
@@ -375,10 +377,10 @@ struct HomePage {
     .backgroundColor('#FFFFFF')
     .borderRadius(28)
     .shadow({
-      radius: 14,
-      color: '#12000000',
+      radius: 8,
+      color: '#10000000',
       offsetX: 0,
-      offsetY: 6
+      offsetY: 3
     })
   }
 
@@ -397,7 +399,7 @@ struct HomePage {
   }
 
   @Builder
-  BottomItem(icon: ResourceStr, title: string, selected: boolean, pageUrl: string) {
+  BottomItem(icon: Resource, title: string, selected: boolean, pageUrl: string) {
     Column() {
       Image(icon)
         .width(24)
@@ -407,7 +409,7 @@ struct HomePage {
 
       Text(title)
         .fontSize(12)
-        .fontColor(selected ? '#6F4E37' : '#B8A99A')
+        .fontColor(selected ? '#347CBF' : '#A0B8CC')
         .margin({ top: 4 })
     }
     .layoutWeight(1)

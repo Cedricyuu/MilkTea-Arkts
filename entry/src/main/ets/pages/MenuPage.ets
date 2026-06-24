@@ -40,45 +40,57 @@ interface CartProductInfo {
 }
 
 const categoryList: CategoryInfo[] = [
-  { id: 1, name: '奶茶' },
-  { id: 2, name: '咖啡' },
-  { id: 3, name: '甜品' },
-  { id: 4, name: '果茶' }
+  { id: 1, name: '大师咖啡' },
+  { id: 2, name: 'SOE小黑杯' },
+  { id: 3, name: '果咖冰萃' },
+  { id: 4, name: '小鹿茶' },
+  { id: 5, name: '瑞纳冰' },
+  { id: 6, name: '轻食烘焙' },
+  { id: 7, name: '甜品零食' }
 ]
 
 const productList: ProductInfo[] = [
-  { id: 1, name: '珍珠奶茶', category: '奶茶', price: 18, image: $r('app.media.product1'), desc: '经典奶茶，香浓顺滑' },
-  { id: 2, name: '鲜果百香绿茶', category: '果茶', price: 20, image: $r('app.media.product2'), desc: '百香果香，绿茶清爽' },
-  { id: 3, name: '草莓奶油蛋糕', category: '甜品', price: 22, image: $r('app.media.product3'), desc: '草莓香甜，奶油细腻' },
-  { id: 4, name: '生椰拿铁', category: '咖啡', price: 20, image: $r('app.media.product4'), desc: '椰香浓郁，咖啡顺滑' },
-  { id: 5, name: '冰美式', category: '咖啡', price: 16, image: $r('app.media.product5'), desc: '冰爽提神，口感清爽' },
-  { id: 6, name: '葡萄多多', category: '果茶', price: 22, image: $r('app.media.product6'), desc: '葡萄香甜，酸甜清爽' },
-  { id: 7, name: '芋泥波波奶茶', category: '奶茶', price: 21, image: $r('app.media.product7'), desc: '芋泥绵密，波波Q弹' },
-  { id: 8, name: '茉莉奶绿', category: '奶茶', price: 19, image: $r('app.media.product8'), desc: '茉莉清香，奶绿顺滑' },
-  { id: 9, name: '黑糖珍珠奶茶', category: '奶茶', price: 20, image: $r('app.media.product9'), desc: '黑糖香甜，奶茶顺滑' },
-  { id: 10, name: '奥利奥奶茶', category: '奶茶', price: 19, image: $r('app.media.product10'), desc: '奥利奥碎，奶香浓郁' },
-  { id: 11, name: '抹茶红豆奶茶', category: '奶茶', price: 21, image: $r('app.media.product11'), desc: '抹茶清香，红豆软糯' },
-  { id: 12, name: '经典拿铁', category: '咖啡', price: 18, image: $r('app.media.product12'), desc: '经典拿铁，奶香柔和' },
-  { id: 13, name: '卡布奇诺', category: '咖啡', price: 19, image: $r('app.media.product13'), desc: '奶泡绵密，咖啡香浓' },
-  { id: 14, name: '摩卡咖啡', category: '咖啡', price: 21, image: $r('app.media.product14'), desc: '摩卡香浓，巧克力味' },
-  { id: 15, name: '焦糖玛奇朵', category: '咖啡', price: 22, image: $r('app.media.product15'), desc: '焦糖香甜，咖啡顺滑' },
-  { id: 16, name: '提拉米苏', category: '甜品', price: 28, image: $r('app.media.product16'), desc: '咖啡奶香，入口绵密' },
-  { id: 17, name: '芒果布丁', category: '甜品', price: 18, image: $r('app.media.product17'), desc: '芒果香甜，布丁嫩滑' },
-  { id: 18, name: '巧克力慕斯', category: '甜品', price: 24, image: $r('app.media.product18'), desc: '慕斯丝滑，巧克力香' },
-  { id: 19, name: '原味芝士蛋糕', category: '甜品', price: 22, image: $r('app.media.product19'), desc: '芝士香浓，入口细腻' },
-  { id: 20, name: '奶油泡芙', category: '甜品', price: 16, image: $r('app.media.product20'), desc: '外皮酥香，奶油顺滑' },
-  { id: 21, name: '满杯百香果', category: '果茶', price: 22, image: $r('app.media.product21'), desc: '百香果香，酸甜清爽' },
-  { id: 22, name: '蜜桃乌龙茶', category: '果茶', price: 20, image: $r('app.media.product22'), desc: '蜜桃清甜，乌龙茶香' },
-  { id: 23, name: '柠檬茉莉茶', category: '果茶', price: 18, image: $r('app.media.product23'), desc: '柠檬清爽，茉莉清香' },
-  { id: 24, name: '葡萄芝士茶', category: '果茶', price: 24, image: $r('app.media.product24'), desc: '葡萄香甜，芝士浓郁' },
-  { id: 25, name: '西瓜冰茶', category: '果茶', price: 19, image: $r('app.media.product25'), desc: '西瓜清甜，冰爽解渴' },
-  { id: 26, name: '杨枝甘露', category: '果茶', price: 20, image: $r('app.media.product26'), desc: '芒果清甜，椰香浓郁' }
+  { id: 1, name: '标准美式', category: '大师咖啡', price: 16, image: $r('app.media.product5'), desc: '经典美式，清爽提神' },
+  { id: 2, name: '加浓美式', category: '大师咖啡', price: 18, image: $r('app.media.product14'), desc: '加浓咖啡，醇厚浓郁' },
+  { id: 3, name: '原味拿铁', category: '大师咖啡', price: 19, image: $r('app.media.product12'), desc: '经典拿铁，奶香顺滑' },
+  { id: 4, name: '生椰拿铁', category: '大师咖啡', price: 20, image: $r('app.media.product4'), desc: '椰香浓郁，咖啡顺滑' },
+  { id: 5, name: '厚乳拿铁', category: '大师咖啡', price: 21, image: $r('app.media.product5'), desc: '厚牛乳融合，浓郁醇香' },
+
+  { id: 6, name: '花魁·美式', category: 'SOE小黑杯', price: 22, image: $r('app.media.product6'), desc: '单一产地，花香馥郁' },
+  { id: 7, name: '耶加雪菲·拿铁', category: 'SOE小黑杯', price: 23, image: $r('app.media.product7'), desc: '柑橘果香，奶香融合' },
+  { id: 8, name: '云南普洱·美式', category: 'SOE小黑杯', price: 22, image: $r('app.media.product8'), desc: '国货精品，醇厚回甘' },
+  { id: 9, name: '哥斯达黎加·拿铁', category: 'SOE小黑杯', price: 25, image: $r('app.media.product9'), desc: '热带果酸，奶香丝滑' },
+
+  { id: 10, name: '闪光橙橙冰萃', category: '果咖冰萃', price: 20, image: $r('app.media.product10'), desc: '橙香闪耀，冰爽激爽' },
+  { id: 11, name: '橙C美式', category: '果咖冰萃', price: 19, image: $r('app.media.product11'), desc: '鲜橙果香，美式清爽' },
+  { id: 12, name: '葡萄冰萃咖啡', category: '果咖冰萃', price: 21, image: $r('app.media.product12'), desc: '葡萄果香，咖啡冰萃' },
+  { id: 13, name: '椰青冰萃美式', category: '果咖冰萃', price: 22, image: $r('app.media.product13'), desc: '椰青清甜，美式冰爽' },
+
+  { id: 14, name: '轻轻茉莉·轻乳茶', category: '小鹿茶', price: 18, image: $r('app.media.product14'), desc: '茉莉清香，轻乳顺滑' },
+  { id: 15, name: '如梦令·功夫轻乳茶', category: '小鹿茶', price: 20, image: $r('app.media.product15'), desc: '功夫茶底，轻乳醇香' },
+  { id: 16, name: '丝绒单丛轻乳茶', category: '小鹿茶', price: 19, image: $r('app.media.product16'), desc: '单丛茶底，丝绒顺滑' },
+  { id: 17, name: '葡萄柠檬茶', category: '小鹿茶', price: 17, image: $r('app.media.product17'), desc: '葡萄酸甜，柠檬清爽' },
+  { id: 18, name: '蜜瓜乌龙茶', category: '小鹿茶', price: 18, image: $r('app.media.product18'), desc: '蜜瓜清甜，乌龙茶香' },
+
+  { id: 19, name: '抹茶瑞纳冰', category: '瑞纳冰', price: 24, image: $r('app.media.product19'), desc: '抹茶浓郁，冰沙绵密' },
+  { id: 20, name: '巧克力瑞纳冰', category: '瑞纳冰', price: 24, image: $r('app.media.product20'), desc: '巧克力香，冰沙丝滑' },
+  { id: 21, name: '杨枝甘露瑞纳冰', category: '瑞纳冰', price: 25, image: $r('app.media.product21'), desc: '芒果清甜，椰香冰沙' },
+  { id: 22, name: '卡布奇诺瑞纳冰', category: '瑞纳冰', price: 23, image: $r('app.media.product22'), desc: '咖啡冰沙，奶泡绵密' },
+
+  { id: 23, name: '原味可颂', category: '轻食烘焙', price: 16, image: $r('app.media.product23'), desc: '外酥内软，黄油飘香' },
+  { id: 24, name: '蔓越莓贝果', category: '轻食烘焙', price: 18, image: $r('app.media.product24'), desc: '蔓越莓酸甜，贝果韧劲' },
+  { id: 25, name: '鸡蛋沙拉三明治', category: '轻食烘焙', price: 19, image: $r('app.media.product25'), desc: '蛋香浓郁，沙拉清爽' },
+  { id: 26, name: '海盐芝士吐司', category: '轻食烘焙', price: 17, image: $r('app.media.product26'), desc: '海盐微咸，芝士香浓' },
+
+  { id: 27, name: '半熟芝士', category: '甜品零食', price: 22, image: $r('app.media.product27'), desc: '芝士浓郁，入口即化' },
+  { id: 28, name: '巴斯克芝士蛋糕', category: '甜品零食', price: 26, image: $r('app.media.product28'), desc: '焦香外表，芝士丝滑' },
+  { id: 29, name: '抹茶大福', category: '甜品零食', price: 18, image: $r('app.media.product29'), desc: '抹茶清香，软糯Q弹' }
 ]
 
 @Entry
 @Component
 struct MenuPage {
-  @State currentCategory: string = '奶茶'
+  @State currentCategory: string = '大师咖啡'
   @State showCartSheet: boolean = false
   @State showSpecSheet: boolean = false
   @State selectedProductId: number = 1
@@ -97,15 +109,7 @@ struct MenuPage {
     const params = router.getParams() as MenuParams
 
     if (params && params.category !== undefined) {
-      if (params.category === 'milkTea') {
-        this.currentCategory = '奶茶'
-      } else if (params.category === 'coffee') {
-        this.currentCategory = '咖啡'
-      } else if (params.category === 'dessert') {
-        this.currentCategory = '甜品'
-      } else if (params.category === 'fruitTea') {
-        this.currentCategory = '果茶'
-      }
+      this.currentCategory = this.getCategoryNameByParam(params.category)
     }
 
     if (params && params.productId !== undefined) {
@@ -120,6 +124,38 @@ struct MenuPage {
     this.refreshCartMoney()
   }
 
+  private getCategoryNameByParam(category: string): string {
+    if (category === 'masterCoffee' || category === 'coffee') {
+      return '大师咖啡'
+    }
+
+    if (category === 'soeCoffee') {
+      return 'SOE小黑杯'
+    }
+
+    if (category === 'fruitCoffee' || category === 'fruitTea') {
+      return '果咖冰萃'
+    }
+
+    if (category === 'luckyTea' || category === 'milkTea') {
+      return '小鹿茶'
+    }
+
+    if (category === 'ruinaIce') {
+      return '瑞纳冰'
+    }
+
+    if (category === 'bakery') {
+      return '轻食烘焙'
+    }
+
+    if (category === 'dessert') {
+      return '甜品零食'
+    }
+
+    return '大师咖啡'
+  }
+
   private getCurrentProducts(): ProductInfo[] {
     return productList.filter((item: ProductInfo) => item.category === this.currentCategory)
   }
@@ -130,14 +166,16 @@ struct MenuPage {
 
   private getSelectedProduct(): ProductInfo {
     const product = this.getProductById(this.selectedProductId)
+
     if (product !== undefined) {
       return product
     }
+
     return productList[0]
   }
 
-  private isDessert(item: ProductInfo): boolean {
-    return item.category === '甜品'
+  private isNoSpecCategory(category: string): boolean {
+    return category === '甜品零食' || category === '轻食烘焙'
   }
 
   private goHome(): void {
@@ -165,7 +203,7 @@ struct MenuPage {
     this.selectedProductId = item.id
     this.selectedCount = 1
 
-    if (this.isDessert(item)) {
+    if (this.isNoSpecCategory(item.category)) {
       this.selectedTemperature = '默认'
       this.selectedSugar = '默认'
     } else {
@@ -203,16 +241,17 @@ struct MenuPage {
   }
 
   private getSpecText(item: CartProductInfo): string {
-    if (item.category === '甜品') {
+    if (this.isNoSpecCategory(item.category)) {
       return '默认规格'
     }
+
     return item.temperature + ' / ' + item.sugar
   }
 
   private getSelectedSpecText(): string {
     const product = this.getSelectedProduct()
 
-    if (product.category === '甜品') {
+    if (this.isNoSpecCategory(product.category)) {
       return '默认规格'
     }
 
@@ -440,7 +479,7 @@ struct MenuPage {
       }
       .width('100%')
       .height('100%')
-      .backgroundColor('#FFF7EC')
+      .backgroundColor('#EEF6FF')
 
       if (this.showCartSheet) {
         this.CartSheetMask()
@@ -452,7 +491,7 @@ struct MenuPage {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#FFF7EC')
+    .backgroundColor('#EEF6FF')
   }
 
   @Builder
@@ -460,21 +499,21 @@ struct MenuPage {
     Row() {
       Stack({ alignContent: Alignment.Center }) {
         Text('←')
-          .fontSize(24)
+          .fontSize(25)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#3B2A1A')
+          .fontColor('#347CBF')
       }
-      .width(46)
-      .height(46)
-      .borderRadius(23)
+      .width(48)
+      .height(48)
+      .borderRadius(24)
       .backgroundColor('#FFFFFF')
       .border({
         width: 1,
-        color: '#E8D3BD'
+        color: '#D5E8F7'
       })
       .shadow({
-        radius: 14,
-        color: '#22000000',
+        radius: 12,
+        color: '#12000000',
         offsetX: 0,
         offsetY: 5
       })
@@ -484,31 +523,31 @@ struct MenuPage {
 
       Column() {
         Text('商品菜单')
-          .fontSize(25)
+          .fontSize(26)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#183A5A')
 
         Text('点击商品查看详情，点 + 选择规格')
           .fontSize(12)
-          .fontColor('#9A7B60')
-          .margin({ top: 2 })
+          .fontColor('#60758A')
+          .margin({ top: 3 })
       }
       .margin({ left: 14 })
       .alignItems(HorizontalAlign.Start)
-
-      Blank()
+      .layoutWeight(1)
 
       Text('共' + productList.length.toString() + '件')
         .fontSize(14)
-        .fontColor('#8B5E3C')
-        .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-        .backgroundColor('#F6E5D2')
-        .borderRadius(16)
+        .fontWeight(FontWeight.Medium)
+        .fontColor('#347CBF')
+        .padding({ left: 13, right: 13, top: 7, bottom: 7 })
+        .backgroundColor('#E4F0FA')
+        .borderRadius(18)
     }
     .width('100%')
-    .height(82)
+    .height(88)
     .padding({ left: 18, right: 18 })
-    .backgroundColor('#FFF7EC')
+    .backgroundColor('#EEF6FF')
   }
 
   @Builder
@@ -518,24 +557,31 @@ struct MenuPage {
         Column() {
           Text(item.name)
             .fontSize(16)
-            .fontWeight(this.currentCategory === item.name ? FontWeight.Bold : FontWeight.Normal)
-            .fontColor(this.currentCategory === item.name ? '#FFFFFF' : '#6B4F3A')
+            .fontWeight(this.currentCategory === item.name ? FontWeight.Bold : FontWeight.Medium)
+            .fontColor(this.currentCategory === item.name ? '#FFFFFF' : '#60758A')
         }
-        .width('100%')
-        .height(58)
+        .width(72)
+        .height(52)
         .justifyContent(FlexAlign.Center)
-        .backgroundColor(this.currentCategory === item.name ? '#8B5E3C' : '#F6E5D2')
+        .backgroundColor(this.currentCategory === item.name ? '#347CBF' : '#FFFFFF')
         .borderRadius(18)
-        .margin({ bottom: 12 })
+        .shadow({
+          radius: this.currentCategory === item.name ? 10 : 6,
+          color: this.currentCategory === item.name ? '#20347CBF' : '#0A000000',
+          offsetX: 0,
+          offsetY: this.currentCategory === item.name ? 4 : 2
+        })
+        .margin({ bottom: 14 })
         .onClick(() => {
           this.currentCategory = item.name
         })
       }, (item: CategoryInfo) => item.id.toString())
     }
-    .width(98)
+    .width(94)
     .height('100%')
-    .padding({ left: 12, right: 10, top: 14 })
-    .backgroundColor('#FFF7EC')
+    .alignItems(HorizontalAlign.Center)
+    .padding({ left: 10, right: 10, top: 14 })
+    .backgroundColor('#EEF6FF')
   }
 
   @Builder
@@ -547,34 +593,39 @@ struct MenuPage {
         }, (item: ProductInfo) => item.id.toString())
 
         Blank()
-          .height(20)
+          .height(22)
       }
       .width('100%')
-      .padding({ left: 8, right: 14, top: 14 })
+      .padding({ left: 6, right: 14, top: 12 })
     }
     .layoutWeight(1)
     .height('100%')
-    .backgroundColor('#FFF7EC')
+    .backgroundColor('#F6FAFF')
   }
 
   @Builder
   ProductCard(item: ProductInfo) {
     Row() {
-      Image(item.image)
-        .width(92)
-        .height(92)
-        .objectFit(ImageFit.Cover)
-        .borderRadius(18)
-        .onClick(() => {
-          this.goDetail(item)
-        })
+      Stack({ alignContent: Alignment.Center }) {
+        Image(item.image)
+          .width(74)
+          .height(74)
+          .objectFit(ImageFit.Contain)
+      }
+      .width(88)
+      .height(88)
+      .borderRadius(22)
+      .backgroundColor('#F4F9FF')
+      .onClick(() => {
+        this.goDetail(item)
+      })
 
       Column() {
         Row() {
           Text(item.name)
             .fontSize(17)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#183A5A')
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
             .layoutWeight(1)
@@ -582,9 +633,10 @@ struct MenuPage {
           if (this.getProductTotalCount(item.id) > 0) {
             Text('已选' + this.getProductTotalCount(item.id).toString())
               .fontSize(11)
-              .fontColor('#FFFFFF')
+              .fontWeight(FontWeight.Medium)
+              .fontColor('#347CBF')
               .padding({ left: 8, right: 8, top: 4, bottom: 4 })
-              .backgroundColor('#8B5E3C')
+              .backgroundColor('#E4F0FA')
               .borderRadius(12)
           }
         }
@@ -592,37 +644,43 @@ struct MenuPage {
 
         Text(item.desc)
           .fontSize(12)
-          .fontColor('#7A6251')
-          .margin({ top: 5 })
+          .fontColor('#60758A')
+          .margin({ top: 6 })
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
 
         Row() {
           Text('￥' + item.price.toString())
-            .fontSize(22)
+            .fontSize(23)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#D35400')
+            .fontColor('#347CBF')
             .layoutWeight(1)
 
           Stack({ alignContent: Alignment.Center }) {
             Text('+')
-              .fontSize(26)
+              .fontSize(25)
               .fontWeight(FontWeight.Bold)
               .fontColor('#FFFFFF')
           }
-          .width(40)
-          .height(40)
-          .borderRadius(20)
-          .backgroundColor('#8B5E3C')
+          .width(38)
+          .height(38)
+          .borderRadius(19)
+          .backgroundColor('#347CBF')
+          .shadow({
+            radius: 8,
+            color: '#20347CBF',
+            offsetX: 0,
+            offsetY: 4
+          })
           .onClick(() => {
             this.openSpecSheet(item)
           })
         }
         .width('100%')
-        .margin({ top: 14 })
+        .margin({ top: 13 })
       }
       .layoutWeight(1)
-      .margin({ left: 12 })
+      .margin({ left: 13 })
       .alignItems(HorizontalAlign.Start)
       .onClick(() => {
         this.goDetail(item)
@@ -635,7 +693,7 @@ struct MenuPage {
     .borderRadius(24)
     .shadow({
       radius: 10,
-      color: '#14000000',
+      color: '#10000000',
       offsetX: 0,
       offsetY: 4
     })
@@ -647,8 +705,8 @@ struct MenuPage {
       Row() {
         Stack({ alignContent: Alignment.Center }) {
           Image($r('app.media.shopping'))
-            .width(30)
-            .height(30)
+            .width(28)
+            .height(28)
             .objectFit(ImageFit.Contain)
 
           if (this.cartCount > 0) {
@@ -659,7 +717,7 @@ struct MenuPage {
               .width(18)
               .height(18)
               .textAlign(TextAlign.Center)
-              .backgroundColor('#D35400')
+              .backgroundColor('#347CBF')
               .borderRadius(9)
               .position({ x: 28, y: -4 })
           }
@@ -667,17 +725,17 @@ struct MenuPage {
         .width(50)
         .height(50)
         .borderRadius(25)
-        .backgroundColor('#F6E5D2')
+        .backgroundColor('#E4F0FA')
 
         Column() {
           Text('购物车')
-            .fontSize(13)
-            .fontColor('#6B4F3A')
+            .fontSize(12)
+            .fontColor('#60758A')
 
           Text('已选 ' + this.cartCount.toString() + ' 件')
             .fontSize(15)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#183A5A')
             .margin({ top: 3 })
         }
         .margin({ left: 10 })
@@ -691,26 +749,26 @@ struct MenuPage {
 
       Column() {
         Text('合计')
-          .fontSize(12)
-          .fontColor('#8B6F58')
+          .fontSize(11)
+          .fontColor('#60758A')
 
         Text('￥' + this.cartTotal.toString())
-          .fontSize(23)
+          .fontSize(24)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#D35400')
-          .margin({ top: 2 })
+          .fontColor('#347CBF')
+          .margin({ top: 1 })
       }
       .alignItems(HorizontalAlign.End)
       .margin({ right: 12 })
 
       Button('去结算')
-        .width(112)
-        .height(46)
+        .width(116)
+        .height(48)
         .fontSize(16)
         .fontWeight(FontWeight.Bold)
         .fontColor('#FFFFFF')
-        .backgroundColor(this.cartCount === 0 ? '#C9B8A6' : '#8B5E3C')
-        .borderRadius(23)
+        .backgroundColor(this.cartCount === 0 ? '#B8C7D6' : '#347CBF')
+        .borderRadius(24)
         .onClick(() => {
           this.checkout()
         })
@@ -721,7 +779,7 @@ struct MenuPage {
     .backgroundColor('#FFFFFF')
     .shadow({
       radius: 14,
-      color: '#18000000',
+      color: '#14000000',
       offsetX: 0,
       offsetY: -4
     })
@@ -750,12 +808,12 @@ struct MenuPage {
         Text('选择规格')
           .fontSize(23)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#183A5A')
           .layoutWeight(1)
 
         Text('×')
           .fontSize(26)
-          .fontColor('#8B6F58')
+          .fontColor('#60758A')
           .onClick(() => {
             this.closeSpecSheet()
           })
@@ -774,13 +832,13 @@ struct MenuPage {
           Text(this.getSelectedProduct().name)
             .fontSize(20)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#183A5A')
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
 
           Text(this.getSelectedProduct().desc)
             .fontSize(13)
-            .fontColor('#9A7B60')
+            .fontColor('#60758A')
             .margin({ top: 6 })
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -789,12 +847,12 @@ struct MenuPage {
             Text('￥' + this.getSelectedProduct().price.toString())
               .fontSize(24)
               .fontWeight(FontWeight.Bold)
-              .fontColor('#D35400')
+              .fontColor('#347CBF')
               .layoutWeight(1)
 
             Text('查看详情 >')
               .fontSize(12)
-              .fontColor('#8B5E3C')
+              .fontColor('#347CBF')
           }
           .width('100%')
           .margin({ top: 8 })
@@ -805,17 +863,17 @@ struct MenuPage {
       }
       .width('100%')
       .padding(14)
-      .backgroundColor('#F8F4EF')
+      .backgroundColor('#F4F9FF')
       .borderRadius(22)
       .onClick(() => {
         this.goDetail(this.getSelectedProduct())
       })
 
-      if (this.getSelectedProduct().category !== '甜品') {
+      if (!this.isNoSpecCategory(this.getSelectedProduct().category)) {
         Text('温度')
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#183A5A')
           .margin({ top: 18 })
           .width('100%')
 
@@ -830,7 +888,7 @@ struct MenuPage {
         Text('糖度')
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#183A5A')
           .margin({ top: 18 })
           .width('100%')
 
@@ -842,13 +900,13 @@ struct MenuPage {
         .width('100%')
         .margin({ top: 10 })
       } else {
-        Text('甜品无需选择温度和糖度')
+        Text('该商品无需选择温度和糖度')
           .fontSize(14)
-          .fontColor('#9A7B60')
+          .fontColor('#60758A')
           .width('100%')
           .padding(14)
           .margin({ top: 18 })
-          .backgroundColor('#F8F4EF')
+          .backgroundColor('#F4F9FF')
           .borderRadius(18)
       }
 
@@ -857,11 +915,11 @@ struct MenuPage {
           Text('数量')
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#183A5A')
 
           Text(this.getSelectedSpecText())
             .fontSize(12)
-            .fontColor('#9A7B60')
+            .fontColor('#60758A')
             .margin({ top: 5 })
         }
         .layoutWeight(1)
@@ -871,12 +929,12 @@ struct MenuPage {
           Text('－')
             .fontSize(20)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#8B5E3C')
+            .fontColor('#347CBF')
         }
         .width(34)
         .height(34)
         .borderRadius(17)
-        .backgroundColor('#F6E5D2')
+        .backgroundColor('#E4F0FA')
         .onClick(() => {
           this.reduceSelectedCount()
         })
@@ -884,7 +942,7 @@ struct MenuPage {
         Text(this.selectedCount.toString())
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#183A5A')
           .margin({ left: 14, right: 14 })
 
         Stack({ alignContent: Alignment.Center }) {
@@ -896,7 +954,7 @@ struct MenuPage {
         .width(34)
         .height(34)
         .borderRadius(17)
-        .backgroundColor('#8B5E3C')
+        .backgroundColor('#347CBF')
         .onClick(() => {
           this.addSelectedCount()
         })
@@ -910,7 +968,7 @@ struct MenuPage {
         .fontSize(17)
         .fontWeight(FontWeight.Bold)
         .fontColor('#FFFFFF')
-        .backgroundColor('#8B5E3C')
+        .backgroundColor('#347CBF')
         .borderRadius(26)
         .margin({ top: 22 })
         .onClick(() => {
@@ -928,10 +986,10 @@ struct MenuPage {
     Text(title)
       .fontSize(14)
       .fontWeight(this.selectedTemperature === title ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.selectedTemperature === title ? '#FFFFFF' : '#6B4F3A')
+      .fontColor(this.selectedTemperature === title ? '#FFFFFF' : '#60758A')
       .padding({ left: 16, right: 16, top: 9, bottom: 9 })
       .margin({ right: 10, bottom: 10 })
-      .backgroundColor(this.selectedTemperature === title ? '#8B5E3C' : '#F6E5D2')
+      .backgroundColor(this.selectedTemperature === title ? '#347CBF' : '#E4F0FA')
       .borderRadius(18)
       .onClick(() => {
         this.selectedTemperature = title
@@ -943,10 +1001,10 @@ struct MenuPage {
     Text(title)
       .fontSize(14)
       .fontWeight(this.selectedSugar === title ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.selectedSugar === title ? '#FFFFFF' : '#6B4F3A')
+      .fontColor(this.selectedSugar === title ? '#FFFFFF' : '#60758A')
       .padding({ left: 16, right: 16, top: 9, bottom: 9 })
       .margin({ right: 10, bottom: 10 })
-      .backgroundColor(this.selectedSugar === title ? '#8B5E3C' : '#F6E5D2')
+      .backgroundColor(this.selectedSugar === title ? '#347CBF' : '#E4F0FA')
       .borderRadius(18)
       .onClick(() => {
         this.selectedSugar = title
@@ -976,15 +1034,15 @@ struct MenuPage {
         Text('购物车')
           .fontSize(24)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#183A5A')
           .layoutWeight(1)
 
         if (this.cartCount > 0) {
           Text('清空')
             .fontSize(14)
-            .fontColor('#A36A3C')
+            .fontColor('#E85D5D')
             .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-            .backgroundColor('#F6E5D2')
+            .backgroundColor('#E4F0FA')
             .borderRadius(15)
             .margin({ right: 12 })
             .onClick(() => {
@@ -994,7 +1052,7 @@ struct MenuPage {
 
         Text('×')
           .fontSize(26)
-          .fontColor('#8B6F58')
+          .fontColor('#60758A')
           .onClick(() => {
             this.showCartSheet = false
           })
@@ -1023,7 +1081,7 @@ struct MenuPage {
     .width('100%')
     .height(this.getCartSheetHeight())
     .padding({ left: 18, right: 18, top: 20, bottom: 18 })
-    .backgroundColor('#FFF7EC')
+    .backgroundColor('#EEF6FF')
     .borderRadius({ topLeft: 30, topRight: 30 })
   }
 
@@ -1036,12 +1094,12 @@ struct MenuPage {
       Text('购物车空空的')
         .fontSize(22)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#2E2118')
+        .fontColor('#183A5A')
         .margin({ top: 16 })
 
-      Text('先选择喜欢的奶茶、咖啡或甜品吧')
+      Text('先选择喜欢的咖啡、茶饮、轻食吧')
         .fontSize(13)
-        .fontColor('#9A7B60')
+        .fontColor('#60758A')
         .margin({ top: 8 })
     }
     .width('100%')
@@ -1063,7 +1121,7 @@ struct MenuPage {
           Text(item.name)
             .fontSize(16)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#183A5A')
             .layoutWeight(1)
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -1071,13 +1129,13 @@ struct MenuPage {
           Text('￥' + item.price.toString())
             .fontSize(16)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#D35400')
+            .fontColor('#347CBF')
         }
         .width('100%')
 
         Text(this.getSpecText(item))
           .fontSize(12)
-          .fontColor('#9A7B60')
+          .fontColor('#60758A')
           .margin({ top: 5 })
 
         Row() {
@@ -1085,12 +1143,12 @@ struct MenuPage {
             Text('－')
               .fontSize(18)
               .fontWeight(FontWeight.Bold)
-              .fontColor('#8B5E3C')
+              .fontColor('#347CBF')
           }
           .width(30)
           .height(30)
           .borderRadius(15)
-          .backgroundColor('#F6E5D2')
+          .backgroundColor('#E4F0FA')
           .onClick(() => {
             this.reduceCartItem(item)
           })
@@ -1098,7 +1156,7 @@ struct MenuPage {
           Text(item.count.toString())
             .fontSize(16)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#183A5A')
             .margin({ left: 12, right: 12 })
 
           Stack({ alignContent: Alignment.Center }) {
@@ -1110,7 +1168,7 @@ struct MenuPage {
           .width(30)
           .height(30)
           .borderRadius(15)
-          .backgroundColor('#8B5E3C')
+          .backgroundColor('#347CBF')
           .onClick(() => {
             this.addCartItem(item)
           })
@@ -1119,7 +1177,7 @@ struct MenuPage {
 
           Text('删除')
             .fontSize(12)
-            .fontColor('#B65A3A')
+            .fontColor('#E85D5D')
             .onClick(() => {
               this.deleteCartItem(item)
             })
@@ -1150,12 +1208,12 @@ struct MenuPage {
       Column() {
         Text('合计 ' + this.cartCount.toString() + ' 件')
           .fontSize(13)
-          .fontColor('#8B6F58')
+          .fontColor('#60758A')
 
         Text('￥' + this.cartTotal.toString())
           .fontSize(27)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#D35400')
+          .fontColor('#347CBF')
           .margin({ top: 2 })
       }
       .alignItems(HorizontalAlign.Start)
@@ -1168,7 +1226,7 @@ struct MenuPage {
         .fontSize(17)
         .fontWeight(FontWeight.Bold)
         .fontColor('#FFFFFF')
-        .backgroundColor(this.cartCount === 0 ? '#C9B8A6' : '#8B5E3C')
+        .backgroundColor(this.cartCount === 0 ? '#B8C7D6' : '#347CBF')
         .borderRadius(24)
         .onClick(() => {
           this.checkout()
