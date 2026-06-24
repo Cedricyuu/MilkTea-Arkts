@@ -1,17 +1,9 @@
 ﻿import router from '@ohos.router'
+import { productList, ProductInfo, getRecommendProducts } from '../common/ProductData'
 
 interface CategoryItemData {
   icon: Resource
   title: string
-  category: string
-}
-
-interface RecommendItemData {
-  id: number
-  image: Resource
-  name: string
-  desc: string
-  price: number
   category: string
 }
 
@@ -31,16 +23,7 @@ struct HomePage {
     { icon: $r('app.media.dessert'), title: '甜品', category: 'dessert' }
   ]
 
-  private recommends: RecommendItemData[] = [
-    { id: 1, image: $r('app.media.product5'), name: '标准美式', desc: '经典美式，清爽提神', price: 16, category: '大师咖啡' },
-    { id: 3, image: $r('app.media.product12'), name: '原味拿铁', desc: '经典拿铁，奶香顺滑', price: 19, category: '大师咖啡' },
-    { id: 4, image: $r('app.media.product4'), name: '生椰拿铁', desc: '椰香浓郁，咖啡顺滑', price: 20, category: '大师咖啡' },
-    { id: 6, image: $r('app.media.product6'), name: '花魁·美式', desc: '单一产地，花香馥郁', price: 22, category: 'SOE小黑杯' },
-    { id: 10, image: $r('app.media.product10'), name: '闪光橙橙冰萃', desc: '橙香闪耀，冰爽激爽', price: 20, category: '果咖冰萃' },
-    { id: 14, image: $r('app.media.product14'), name: '轻轻茉莉·轻乳茶', desc: '茉莉清香，轻乳顺滑', price: 18, category: '小鹿茶' },
-    { id: 19, image: $r('app.media.product19'), name: '抹茶瑞纳冰', desc: '抹茶浓郁，冰沙绵密', price: 24, category: '瑞纳冰' },
-    { id: 27, image: $r('app.media.product27'), name: '半熟芝士', desc: '芝士浓郁，入口即化', price: 22, category: '甜品零食' }
-  ]
+  private recommendIds: number[] = [1, 3, 4, 6, 10, 14, 19, 27]
 
   private quickActions: QuickActionData[] = [
     {
@@ -344,14 +327,14 @@ struct HomePage {
       .width('100%')
       .padding({ left: 18, right: 18, top: 26, bottom: 14 })
 
-      ForEach(this.recommends, (item: RecommendItemData) => {
+      ForEach(getRecommendProducts(this.recommendIds), (item: ProductInfo) => {
         this.RecommendCard(item)
-      }, (item: RecommendItemData) => item.name)
+      }, (item: ProductInfo) => item.name)
     }
   }
 
   @Builder
-  RecommendCard(item: RecommendItemData) {
+  RecommendCard(item: ProductInfo) {
     Row() {
       Image(item.image)
         .width(94)

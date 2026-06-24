@@ -1,91 +1,18 @@
 ﻿import router from '@ohos.router'
 import promptAction from '@ohos.promptAction'
+import { productList, categoryList, CartItemInfo, ProductInfo, CartProductInfo, CategoryInfo, MenuParams, getProductById } from '../common/ProductData'
 
-interface MenuParams {
-  category?: string
-  productId?: number
-}
 
-interface CategoryInfo {
-  id: number
-  name: string
-}
 
-interface ProductInfo {
-  id: number
-  name: string
-  category: string
-  price: number
-  image: Resource
-  desc: string
-}
 
-interface CartItemInfo {
-  id: number
-  count: number
-  temperature: string
-  sugar: string
-}
 
-interface CartProductInfo {
-  id: number
-  name: string
-  category: string
-  price: number
-  image: Resource
-  desc: string
-  count: number
-  temperature: string
-  sugar: string
-}
 
-const categoryList: CategoryInfo[] = [
-  { id: 1, name: '大师咖啡' },
-  { id: 2, name: 'SOE小黑杯' },
-  { id: 3, name: '果咖冰萃' },
-  { id: 4, name: '小鹿茶' },
-  { id: 5, name: '瑞纳冰' },
-  { id: 6, name: '轻食烘焙' },
-  { id: 7, name: '甜品零食' }
-]
 
-const productList: ProductInfo[] = [
-  { id: 1, name: '标准美式', category: '大师咖啡', price: 16, image: $r('app.media.product5'), desc: '经典美式，清爽提神' },
-  { id: 2, name: '加浓美式', category: '大师咖啡', price: 18, image: $r('app.media.product14'), desc: '加浓咖啡，醇厚浓郁' },
-  { id: 3, name: '原味拿铁', category: '大师咖啡', price: 19, image: $r('app.media.product12'), desc: '经典拿铁，奶香顺滑' },
-  { id: 4, name: '生椰拿铁', category: '大师咖啡', price: 20, image: $r('app.media.product4'), desc: '椰香浓郁，咖啡顺滑' },
-  { id: 5, name: '厚乳拿铁', category: '大师咖啡', price: 21, image: $r('app.media.product5'), desc: '厚牛乳融合，浓郁醇香' },
 
-  { id: 6, name: '花魁·美式', category: 'SOE小黑杯', price: 22, image: $r('app.media.product6'), desc: '单一产地，花香馥郁' },
-  { id: 7, name: '耶加雪菲·拿铁', category: 'SOE小黑杯', price: 23, image: $r('app.media.product7'), desc: '柑橘果香，奶香融合' },
-  { id: 8, name: '云南普洱·美式', category: 'SOE小黑杯', price: 22, image: $r('app.media.product8'), desc: '国货精品，醇厚回甘' },
-  { id: 9, name: '哥斯达黎加·拿铁', category: 'SOE小黑杯', price: 25, image: $r('app.media.product9'), desc: '热带果酸，奶香丝滑' },
 
-  { id: 10, name: '闪光橙橙冰萃', category: '果咖冰萃', price: 20, image: $r('app.media.product10'), desc: '橙香闪耀，冰爽激爽' },
-  { id: 11, name: '橙C美式', category: '果咖冰萃', price: 19, image: $r('app.media.product11'), desc: '鲜橙果香，美式清爽' },
-  { id: 12, name: '葡萄冰萃咖啡', category: '果咖冰萃', price: 21, image: $r('app.media.product12'), desc: '葡萄果香，咖啡冰萃' },
-  { id: 13, name: '椰青冰萃美式', category: '果咖冰萃', price: 22, image: $r('app.media.product13'), desc: '椰青清甜，美式冰爽' },
 
-  { id: 14, name: '轻轻茉莉·轻乳茶', category: '小鹿茶', price: 18, image: $r('app.media.product14'), desc: '茉莉清香，轻乳顺滑' },
-  { id: 15, name: '如梦令·功夫轻乳茶', category: '小鹿茶', price: 20, image: $r('app.media.product15'), desc: '功夫茶底，轻乳醇香' },
-  { id: 16, name: '丝绒单丛轻乳茶', category: '小鹿茶', price: 19, image: $r('app.media.product16'), desc: '单丛茶底，丝绒顺滑' },
-  { id: 17, name: '葡萄柠檬茶', category: '小鹿茶', price: 17, image: $r('app.media.product17'), desc: '葡萄酸甜，柠檬清爽' },
-  { id: 18, name: '蜜瓜乌龙茶', category: '小鹿茶', price: 18, image: $r('app.media.product18'), desc: '蜜瓜清甜，乌龙茶香' },
 
-  { id: 19, name: '抹茶瑞纳冰', category: '瑞纳冰', price: 24, image: $r('app.media.product19'), desc: '抹茶浓郁，冰沙绵密' },
-  { id: 20, name: '巧克力瑞纳冰', category: '瑞纳冰', price: 24, image: $r('app.media.product20'), desc: '巧克力香，冰沙丝滑' },
-  { id: 21, name: '杨枝甘露瑞纳冰', category: '瑞纳冰', price: 25, image: $r('app.media.product21'), desc: '芒果清甜，椰香冰沙' },
-  { id: 22, name: '卡布奇诺瑞纳冰', category: '瑞纳冰', price: 23, image: $r('app.media.product22'), desc: '咖啡冰沙，奶泡绵密' },
 
-  { id: 23, name: '原味可颂', category: '轻食烘焙', price: 16, image: $r('app.media.product23'), desc: '外酥内软，黄油飘香' },
-  { id: 24, name: '蔓越莓贝果', category: '轻食烘焙', price: 18, image: $r('app.media.product24'), desc: '蔓越莓酸甜，贝果韧劲' },
-  { id: 25, name: '鸡蛋沙拉三明治', category: '轻食烘焙', price: 19, image: $r('app.media.product25'), desc: '蛋香浓郁，沙拉清爽' },
-  { id: 26, name: '海盐芝士吐司', category: '轻食烘焙', price: 17, image: $r('app.media.product26'), desc: '海盐微咸，芝士香浓' },
-
-  { id: 27, name: '半熟芝士', category: '甜品零食', price: 22, image: $r('app.media.product27'), desc: '芝士浓郁，入口即化' },
-  { id: 28, name: '巴斯克芝士蛋糕', category: '甜品零食', price: 26, image: $r('app.media.product28'), desc: '焦香外表，芝士丝滑' },
-  { id: 29, name: '抹茶大福', category: '甜品零食', price: 18, image: $r('app.media.product29'), desc: '抹茶清香，软糯Q弹' }
-]
 
 @Entry
 @Component
@@ -161,7 +88,7 @@ struct MenuPage {
   }
 
   private getProductById(id: number): ProductInfo | undefined {
-    return productList.find((item: ProductInfo) => item.id === id)
+    return getProductById(id)
   }
 
   private getSelectedProduct(): ProductInfo {
