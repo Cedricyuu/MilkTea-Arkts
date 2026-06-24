@@ -1,0 +1,17 @@
+﻿*** Begin Patch
+*** Update File: D:\DevecoStdio\Tea\entry\src\main\ets\pages\HomePage.ets
+@@
+  private categories: CategoryItemData[] = [
+-    { icon: `$r('app.media.milkTea')`, title: '奶茶', category: 'milkTea' },
+-    { icon: `$r('app.media.fruitTea')`, title: '果茶', category: 'fruitTea' },
+-    { icon: `$r('app.media.coffee')`, title: '咖啡', category: 'coffee' },
+-    { icon: `$r('app.media.dessert')`, title: '甜品', category: 'dessert' }
++    { icon: `$r('app.media.coffee')`, title: '大师咖啡', category: 'masterCoffee' },
++    { icon: `$r('app.media.coffee')`, title: 'SOE小黑杯', category: 'soeCoffee' },
++    { icon: `$r('app.media.fruitTea')`, title: '果咖冰萃', category: 'fruitCoffee' },
++    { icon: `$r('app.media.milkTea')`, title: '小鹿茶', category: 'luckyTea' },
++    { icon: `$r('app.media.fruitTea')`, title: '瑞纳冰', category: 'ruinaIce' },
++    { icon: `$r('app.media.dessert')`, title: '轻食烘焙', category: 'bakery' },
++    { icon: `$r('app.media.dessert')`, title: '甜品零食', category: 'dessert' }
+   ]
+*** End Patch
