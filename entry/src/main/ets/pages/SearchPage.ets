@@ -1,7 +1,7 @@
-import router from '@ohos.router'
+﻿import router from '@ohos.router'
 
 interface SearchProductData {
-  image: ResourceStr
+  image: Resource
   name: string
   desc: string
   price: number
@@ -83,7 +83,7 @@ struct SearchPage {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#F8F4EF')
+    .backgroundColor('#EEF7FF')
   }
 
   @Builder
@@ -92,7 +92,7 @@ struct SearchPage {
       Row() {
         Text('‹')
           .fontSize(34)
-          .fontColor('#3B2517')
+          .fontColor('#113B5F')
           .width(42)
           .height(42)
           .textAlign(TextAlign.Center)
@@ -105,7 +105,7 @@ struct SearchPage {
         Text('搜索商品')
           .fontSize(24)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#3B2517')
+          .fontColor('#113B5F')
           .margin({ left: 14 })
           .layoutWeight(1)
       }
@@ -122,8 +122,8 @@ struct SearchPage {
           text: this.keyword
         })
           .fontSize(15)
-          .fontColor('#3B2517')
-          .placeholderColor('#B8A99A')
+          .fontColor('#113B5F')
+          .placeholderColor('#9AADBD')
           .backgroundColor('#FFFFFF')
           .layoutWeight(1)
           .height(48)
@@ -134,7 +134,7 @@ struct SearchPage {
         if (this.keyword !== '') {
           Text('×')
             .fontSize(22)
-            .fontColor('#9B7A5E')
+            .fontColor('#6B8195')
             .width(36)
             .textAlign(TextAlign.Center)
             .onClick(() => {
@@ -159,42 +159,42 @@ struct SearchPage {
         .height(88)
         .borderRadius(22)
         .objectFit(ImageFit.Cover)
-        .backgroundColor('#F2E6DA')
+        .backgroundColor('#DFF0FF')
 
       Column() {
         Row() {
           Text(item.name)
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#3B2517')
+            .fontColor('#113B5F')
             .layoutWeight(1)
 
           Text(item.categoryName)
             .fontSize(12)
             .fontColor('#FFFFFF')
             .padding({ left: 8, right: 8, top: 3, bottom: 3 })
-            .backgroundColor('#C68A4A')
+            .backgroundColor('#347CBF')
             .borderRadius(10)
         }
         .width('100%')
 
         Text(item.desc)
           .fontSize(13)
-          .fontColor('#9B7A5E')
+          .fontColor('#6B8195')
           .margin({ top: 8 })
 
         Row() {
           Text('¥' + item.price)
             .fontSize(22)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#D05A2A')
+            .fontColor('#347CBF')
             .layoutWeight(1)
 
           Text('去点单')
             .fontSize(13)
             .fontColor('#FFFFFF')
             .padding({ left: 13, right: 13, top: 7, bottom: 7 })
-            .backgroundColor('#6F4E37')
+            .backgroundColor('#347CBF')
             .borderRadius(16)
             .onClick(() => {
               router.pushUrl({
@@ -231,11 +231,11 @@ struct SearchPage {
       Text('没有找到相关产品')
         .fontSize(22)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#3B2517')
+        .fontColor('#113B5F')
 
       Text('换个关键词试试，例如：奶茶、杨枝甘露、生椰拿铁')
         .fontSize(14)
-        .fontColor('#9B7A5E')
+        .fontColor('#6B8195')
         .margin({ top: 10 })
     }
     .width('92%')

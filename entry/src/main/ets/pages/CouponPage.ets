@@ -1,4 +1,4 @@
-import router from '@ohos.router'
+﻿import router from '@ohos.router'
 import promptAction from '@ohos.promptAction'
 
 @Entry
@@ -73,11 +73,11 @@ struct CouponPage {
 
   private getCouponButtonColor(money: number, limitMoney: number): string {
     if (!this.isLogin) {
-      return '#C68A4A'
+      return '#347CBF'
     }
 
     if (!this.getReceived(money)) {
-      return '#D05A2A'
+      return '#347CBF'
     }
 
     if (this.selectedCouponMoney === money) {
@@ -85,10 +85,10 @@ struct CouponPage {
     }
 
     if (!this.canUseCoupon(limitMoney)) {
-      return '#B8A99A'
+      return '#9AADBD'
     }
 
-    return '#6F4E37'
+    return '#347CBF'
   }
 
   private handleCouponClick(money: number, title: string, limitMoney: number): void {
@@ -199,18 +199,18 @@ struct CouponPage {
           Text(this.isLogin ? '我的优惠券' : '新人专享优惠券')
             .fontSize(26)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#3B2517')
+            .fontColor('#113B5F')
             .margin({ top: 30 })
 
           Text(this.isLogin ? '领取后可选择是否在结算时使用' : '登录账号后即可领取和使用')
             .fontSize(15)
-            .fontColor('#9B7A5E')
+            .fontColor('#6B8195')
             .margin({ top: 8 })
 
           if (this.isLogin) {
             Text('当前账号：' + this.userPhone)
               .fontSize(13)
-              .fontColor('#C68A4A')
+              .fontColor('#347CBF')
               .margin({ top: 8 })
 
             this.TotalCard()
@@ -227,7 +227,7 @@ struct CouponPage {
             .width('86%')
             .height(52)
             .textAlign(TextAlign.Center)
-            .backgroundColor('#6F4E37')
+            .backgroundColor('#347CBF')
             .borderRadius(26)
             .margin({ top: 26, bottom: 30 })
             .onClick(() => {
@@ -240,7 +240,7 @@ struct CouponPage {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#F8F4EF')
+    .backgroundColor('#DFF0FF')
   }
 
   @Builder
@@ -248,7 +248,7 @@ struct CouponPage {
     Row() {
       Text('‹')
         .fontSize(34)
-        .fontColor('#3B2517')
+        .fontColor('#113B5F')
         .width(42)
         .height(42)
         .textAlign(TextAlign.Center)
@@ -261,7 +261,7 @@ struct CouponPage {
       Text('优惠券')
         .fontSize(24)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#3B2517')
+        .fontColor('#113B5F')
         .margin({ left: 14 })
         .layoutWeight(1)
     }
@@ -281,7 +281,7 @@ struct CouponPage {
         Text('￥' + this.cartTotal.toString())
           .fontSize(20)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#D05A2A')
+          .fontColor('#347CBF')
       }
       .width('100%')
 
@@ -294,7 +294,7 @@ struct CouponPage {
         Text(this.selectedCouponMoney > 0 ? '-￥' + this.selectedCouponMoney.toString() : '未使用')
           .fontSize(16)
           .fontWeight(FontWeight.Bold)
-          .fontColor(this.selectedCouponMoney > 0 ? '#2E9D52' : '#9B7A5E')
+          .fontColor(this.selectedCouponMoney > 0 ? '#2E9D52' : '#6B8195')
       }
       .width('100%')
       .margin({ top: 10 })
@@ -303,13 +303,13 @@ struct CouponPage {
         Text('预计实付')
           .fontSize(15)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#3B2517')
+          .fontColor('#113B5F')
           .layoutWeight(1)
 
         Text('￥' + Math.max(this.cartTotal - this.selectedCouponMoney, 0).toString())
           .fontSize(24)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#D05A2A')
+          .fontColor('#347CBF')
       }
       .width('100%')
       .margin({ top: 12 })
@@ -334,11 +334,11 @@ struct CouponPage {
         Text('¥' + money.toString())
           .fontSize(32)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#D05A2A')
+          .fontColor('#347CBF')
 
         Text('优惠券')
           .fontSize(13)
-          .fontColor('#9B7A5E')
+          .fontColor('#6B8195')
           .margin({ top: 4 })
       }
       .width(96)
@@ -351,11 +351,11 @@ struct CouponPage {
         Text(title)
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#3B2517')
+          .fontColor('#113B5F')
 
         Text(desc)
           .fontSize(13)
-          .fontColor('#9B7A5E')
+          .fontColor('#6B8195')
           .margin({ top: 8 })
 
         Text(this.getCouponButtonText(money, limitMoney))
@@ -377,7 +377,7 @@ struct CouponPage {
     .borderRadius(28)
     .border({
       width: this.selectedCouponMoney === money ? 2 : 0,
-      color: '#D05A2A'
+      color: '#347CBF'
     })
     .shadow({
       radius: 12,

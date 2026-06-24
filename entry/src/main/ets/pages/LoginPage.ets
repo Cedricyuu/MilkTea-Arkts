@@ -1,4 +1,4 @@
-import router from '@ohos.router'
+﻿import router from '@ohos.router'
 import promptAction from '@ohos.promptAction'
 
 @Entry
@@ -79,12 +79,12 @@ struct LoginPage {
         Text(this.isRegister ? '注册账号' : '登录账号')
           .fontSize(30)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#3B2517')
+          .fontColor('#113B5F')
           .margin({ top: 40 })
 
         Text(this.isRegister ? '新用户注册后即可领取优惠券' : '登录后查看你的优惠券和积分')
           .fontSize(15)
-          .fontColor('#9B7A5E')
+          .fontColor('#6B8195')
           .margin({ top: 8, bottom: 34 })
 
         this.InputBox('请输入账号 / 手机号', this.phone, 'phone')
@@ -100,7 +100,7 @@ struct LoginPage {
           .fontColor('#FFFFFF')
           .width('86%')
           .height(54)
-          .backgroundColor('#6F4E37')
+          .backgroundColor('#347CBF')
           .borderRadius(27)
           .margin({ top: 26 })
           .onClick(() => {
@@ -110,12 +110,12 @@ struct LoginPage {
         Row() {
           Text(this.isRegister ? '已有账号？' : '还没有账号？')
             .fontSize(14)
-            .fontColor('#9B7A5E')
+            .fontColor('#6B8195')
 
           Text(this.isRegister ? '去登录' : '注册账号')
             .fontSize(14)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#6F4E37')
+            .fontColor('#347CBF')
             .margin({ left: 6 })
             .onClick(() => {
               this.isRegister = !this.isRegister
@@ -130,7 +130,7 @@ struct LoginPage {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#F8F4EF')
+    .backgroundColor('#EEF7FF')
   }
 
   @Builder
@@ -138,7 +138,7 @@ struct LoginPage {
     Row() {
       Text('‹')
         .fontSize(34)
-        .fontColor('#3B2517')
+        .fontColor('#113B5F')
         .width(42)
         .height(42)
         .textAlign(TextAlign.Center)
@@ -151,7 +151,7 @@ struct LoginPage {
       Text(this.isRegister ? '注册' : '登录')
         .fontSize(24)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#3B2517')
+        .fontColor('#113B5F')
         .margin({ left: 14 })
         .layoutWeight(1)
     }
@@ -168,8 +168,8 @@ struct LoginPage {
       .width('86%')
       .height(54)
       .fontSize(15)
-      .fontColor('#3B2517')
-      .placeholderColor('#B8A99A')
+      .fontColor('#113B5F')
+      .placeholderColor('#9AADBD')
       .padding({ left: 18, right: 18 })
       .backgroundColor('#FFFFFF')
       .borderRadius(27)

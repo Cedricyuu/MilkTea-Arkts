@@ -141,7 +141,7 @@ struct HomePage {
   @Builder
   BannerArea() {
     Swiper() {
-      Image($r('app.media.banner1'))
+      Image($r('app.media.ChatGPT4'))
         .width('100%')
         .height(170)
         .borderRadius(28)
@@ -150,7 +150,7 @@ struct HomePage {
           this.goProductBuy(26)
         })
 
-      Image($r('app.media.banner2'))
+      Image($r('app.media.ChatGPT5'))
         .width('100%')
         .height(170)
         .borderRadius(28)
@@ -159,7 +159,7 @@ struct HomePage {
           this.goProductBuy(6)
         })
 
-      Image($r('app.media.banner3'))
+      Image($r('app.media.ChatGPT6'))
         .width('100%')
         .height(170)
         .borderRadius(28)

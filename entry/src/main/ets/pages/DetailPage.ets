@@ -1,4 +1,4 @@
-import router from '@ohos.router'
+﻿import router from '@ohos.router'
 import promptAction from '@ohos.promptAction'
 
 interface DetailParams {
@@ -201,7 +201,7 @@ struct DetailPage {
           Text('←')
             .fontSize(24)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#3B2A1A')
+            .fontColor('#347CBF')
         }
         .width(46)
         .height(46)
@@ -209,7 +209,7 @@ struct DetailPage {
         .backgroundColor('#FFFFFF')
         .border({
           width: 1,
-          color: '#E8D3BD'
+          color: '#D8EAF7'
         })
         .shadow({
           radius: 14,
@@ -224,22 +224,22 @@ struct DetailPage {
         Text('商品详情')
           .fontSize(25)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
           .margin({ left: 14 })
 
         Blank()
 
         Text(this.getProduct().category)
           .fontSize(14)
-          .fontColor('#8B5E3C')
+          .fontColor('#347CBF')
           .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-          .backgroundColor('#F6E5D2')
+          .backgroundColor('#DFF0FF')
           .borderRadius(16)
       }
       .width('100%')
       .height(82)
       .padding({ left: 18, right: 18 })
-      .backgroundColor('#FFF7EC')
+      .backgroundColor('#EEF7FF')
 
       Scroll() {
         Column() {
@@ -255,7 +255,7 @@ struct DetailPage {
               .fontWeight(FontWeight.Bold)
               .fontColor('#FFFFFF')
               .padding({ left: 14, right: 14, top: 7, bottom: 7 })
-              .backgroundColor('#8B5E3C')
+              .backgroundColor('#347CBF')
               .borderRadius(18)
               .position({ x: 18, y: 18 })
           }
@@ -268,7 +268,7 @@ struct DetailPage {
               Text(this.getProduct().name)
                 .fontSize(28)
                 .fontWeight(FontWeight.Bold)
-                .fontColor('#2E2118')
+                .fontColor('#113B5F')
                 .layoutWeight(1)
                 .maxLines(2)
                 .lineHeight(34)
@@ -276,7 +276,7 @@ struct DetailPage {
               Text('￥' + this.getProduct().price.toString())
                 .fontSize(30)
                 .fontWeight(FontWeight.Bold)
-                .fontColor('#D35400')
+                .fontColor('#347CBF')
                 .margin({ left: 10 })
             }
             .width('100%')
@@ -284,7 +284,7 @@ struct DetailPage {
 
             Text(this.getProduct().desc)
               .fontSize(15)
-              .fontColor('#8B6F58')
+              .fontColor('#6B8195')
               .margin({ top: 10 })
               .width('100%')
 
@@ -292,15 +292,15 @@ struct DetailPage {
               Text('商品介绍')
                 .fontSize(21)
                 .fontWeight(FontWeight.Bold)
-                .fontColor('#2E2118')
+                .fontColor('#113B5F')
 
               Blank()
 
               Text('精选制作')
                 .fontSize(13)
-                .fontColor('#8B5E3C')
+                .fontColor('#347CBF')
                 .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-                .backgroundColor('#F6E5D2')
+                .backgroundColor('#DFF0FF')
                 .borderRadius(14)
             }
             .width('100%')
@@ -308,7 +308,7 @@ struct DetailPage {
 
             Text(this.getProduct().detail)
               .fontSize(15)
-              .fontColor('#6B4F3A')
+              .fontColor('#2B526F')
               .lineHeight(26)
               .margin({ top: 12 })
               .width('100%')
@@ -319,7 +319,7 @@ struct DetailPage {
               Text('购买数量')
                 .fontSize(19)
                 .fontWeight(FontWeight.Bold)
-                .fontColor('#2E2118')
+                .fontColor('#113B5F')
 
               Blank()
 
@@ -327,12 +327,12 @@ struct DetailPage {
                 Text('-')
                   .fontSize(22)
                   .fontWeight(FontWeight.Bold)
-                  .fontColor('#8B5E3C')
+                  .fontColor('#347CBF')
               }
               .width(38)
               .height(38)
               .borderRadius(19)
-              .backgroundColor('#F6E5D2')
+              .backgroundColor('#DFF0FF')
               .onClick(() => {
                 this.reduceCount()
               })
@@ -340,7 +340,7 @@ struct DetailPage {
               Text(this.count.toString())
                 .fontSize(20)
                 .fontWeight(FontWeight.Bold)
-                .fontColor('#2E2118')
+                .fontColor('#113B5F')
                 .margin({ left: 18, right: 18 })
 
               Stack({ alignContent: Alignment.Center }) {
@@ -352,7 +352,7 @@ struct DetailPage {
               .width(38)
               .height(38)
               .borderRadius(19)
-              .backgroundColor('#8B5E3C')
+              .backgroundColor('#347CBF')
               .onClick(() => {
                 this.addCount()
               })
@@ -374,12 +374,12 @@ struct DetailPage {
               Column() {
                 Text('已选规格')
                   .fontSize(14)
-                  .fontColor('#8B6F58')
+                  .fontColor('#6B8195')
 
                 Text(this.getSelectedSpecText())
                   .fontSize(15)
                   .fontWeight(FontWeight.Bold)
-                  .fontColor('#2E2118')
+                  .fontColor('#113B5F')
                   .margin({ top: 4 })
               }
               .alignItems(HorizontalAlign.Start)
@@ -388,12 +388,12 @@ struct DetailPage {
               Column() {
                 Text('合计')
                   .fontSize(14)
-                  .fontColor('#8B6F58')
+                  .fontColor('#6B8195')
 
                 Text('￥' + (this.getProduct().price * this.count).toString())
                   .fontSize(28)
                   .fontWeight(FontWeight.Bold)
-                  .fontColor('#D35400')
+                  .fontColor('#347CBF')
                   .margin({ top: 4 })
               }
               .alignItems(HorizontalAlign.End)
@@ -407,7 +407,7 @@ struct DetailPage {
         .width('100%')
       }
       .layoutWeight(1)
-      .backgroundColor('#FFF7EC')
+      .backgroundColor('#EEF7FF')
 
       Row() {
         Button('加入购物车')
@@ -415,7 +415,7 @@ struct DetailPage {
           .height(52)
           .fontSize(17)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#8B5E3C')
+          .fontColor('#347CBF')
           .backgroundColor('#F2DDC7')
           .borderRadius(26)
           .onClick(() => {
@@ -428,7 +428,7 @@ struct DetailPage {
           .fontSize(17)
           .fontWeight(FontWeight.Bold)
           .fontColor('#FFFFFF')
-          .backgroundColor('#8B5E3C')
+          .backgroundColor('#347CBF')
           .borderRadius(26)
           .onClick(() => {
             this.buyNow()
@@ -448,7 +448,7 @@ struct DetailPage {
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#FFF7EC')
+    .backgroundColor('#EEF7FF')
   }
 
   @Builder
@@ -457,14 +457,14 @@ struct DetailPage {
       Text('选择规格')
         .fontSize(21)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#2E2118')
+        .fontColor('#113B5F')
         .width('100%')
 
       if (this.getProduct().category !== '甜品') {
         Text('温度')
           .fontSize(16)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
           .margin({ top: 18 })
           .width('100%')
 
@@ -479,7 +479,7 @@ struct DetailPage {
         Text('糖度')
           .fontSize(16)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
           .margin({ top: 18 })
           .width('100%')
 
@@ -493,11 +493,11 @@ struct DetailPage {
       } else {
         Text('甜品无需选择温度和糖度，默认规格加入购物车')
           .fontSize(14)
-          .fontColor('#9A7B60')
+          .fontColor('#6B8195')
           .width('100%')
           .padding(14)
           .margin({ top: 14 })
-          .backgroundColor('#F8F4EF')
+          .backgroundColor('#DFF0FF')
           .borderRadius(18)
       }
     }
@@ -519,10 +519,10 @@ struct DetailPage {
     Text(title)
       .fontSize(14)
       .fontWeight(this.selectedTemperature === title ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.selectedTemperature === title ? '#FFFFFF' : '#6B4F3A')
+      .fontColor(this.selectedTemperature === title ? '#FFFFFF' : '#2B526F')
       .padding({ left: 16, right: 16, top: 9, bottom: 9 })
       .margin({ right: 10, bottom: 10 })
-      .backgroundColor(this.selectedTemperature === title ? '#8B5E3C' : '#F6E5D2')
+      .backgroundColor(this.selectedTemperature === title ? '#347CBF' : '#DFF0FF')
       .borderRadius(18)
       .onClick(() => {
         this.selectedTemperature = title
@@ -534,10 +534,10 @@ struct DetailPage {
     Text(title)
       .fontSize(14)
       .fontWeight(this.selectedSugar === title ? FontWeight.Bold : FontWeight.Normal)
-      .fontColor(this.selectedSugar === title ? '#FFFFFF' : '#6B4F3A')
+      .fontColor(this.selectedSugar === title ? '#FFFFFF' : '#2B526F')
       .padding({ left: 16, right: 16, top: 9, bottom: 9 })
       .margin({ right: 10, bottom: 10 })
-      .backgroundColor(this.selectedSugar === title ? '#8B5E3C' : '#F6E5D2')
+      .backgroundColor(this.selectedSugar === title ? '#347CBF' : '#DFF0FF')
       .borderRadius(18)
       .onClick(() => {
         this.selectedSugar = title

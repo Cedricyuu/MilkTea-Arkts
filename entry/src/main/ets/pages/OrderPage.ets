@@ -1,4 +1,4 @@
-import router from '@ohos.router'
+﻿import router from '@ohos.router'
 import promptAction from '@ohos.promptAction'
 
 interface ProductInfo {
@@ -289,7 +289,7 @@ struct OrderPage {
           Text('←')
             .fontSize(24)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#3B2A1A')
+            .fontColor('#347CBF')
         }
         .width(46)
         .height(46)
@@ -297,7 +297,7 @@ struct OrderPage {
         .backgroundColor('#FFFFFF')
         .border({
           width: 1,
-          color: '#E8D3BD'
+          color: '#D8EAF7'
         })
         .shadow({
           radius: 14,
@@ -313,11 +313,11 @@ struct OrderPage {
           Text('确认订单')
             .fontSize(25)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#113B5F')
 
           Text('请确认取餐与商品信息')
             .fontSize(12)
-            .fontColor('#9A7B60')
+            .fontColor('#6B8195')
             .margin({ top: 2 })
         }
         .margin({ left: 14 })
@@ -327,15 +327,15 @@ struct OrderPage {
 
         Text('共' + this.cartCount.toString() + '件')
           .fontSize(14)
-          .fontColor('#8B5E3C')
+          .fontColor('#347CBF')
           .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-          .backgroundColor('#F6E5D2')
+          .backgroundColor('#DFF0FF')
           .borderRadius(16)
       }
       .width('100%')
       .height(82)
       .padding({ left: 18, right: 18 })
-      .backgroundColor('#FFF7EC')
+      .backgroundColor('#EEF7FF')
 
       Scroll() {
         Column() {
@@ -364,13 +364,13 @@ struct OrderPage {
         .padding({ left: 18, right: 18, top: 14 })
       }
       .layoutWeight(1)
-      .backgroundColor('#FFF7EC')
+      .backgroundColor('#EEF7FF')
 
       this.BottomSubmitBar()
     }
     .width('100%')
     .height('100%')
-    .backgroundColor('#FFF7EC')
+    .backgroundColor('#EEF7FF')
   }
 
   @Builder
@@ -394,12 +394,12 @@ struct OrderPage {
       Text('暂无订单商品')
         .fontSize(24)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#2E2118')
+        .fontColor('#113B5F')
         .margin({ top: 26 })
 
       Text('请先去菜单选择你喜欢的商品')
         .fontSize(14)
-        .fontColor('#9A7B60')
+        .fontColor('#6B8195')
         .margin({ top: 10 })
 
       Button('去点单')
@@ -408,7 +408,7 @@ struct OrderPage {
         .fontSize(17)
         .fontWeight(FontWeight.Bold)
         .fontColor('#FFFFFF')
-        .backgroundColor('#8B5E3C')
+        .backgroundColor('#347CBF')
         .borderRadius(24)
         .margin({ top: 30 })
         .onClick(() => {
@@ -430,17 +430,17 @@ struct OrderPage {
       .width(54)
       .height(54)
       .borderRadius(27)
-      .backgroundColor('#F6E5D2')
+      .backgroundColor('#DFF0FF')
 
       Column() {
         Text('Milk Tea 高级奶茶店')
           .fontSize(20)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
 
         Text('订单编号：' + this.orderNo)
           .fontSize(13)
-          .fontColor('#9A7B60')
+          .fontColor('#6B8195')
           .margin({ top: 6 })
       }
       .layoutWeight(1)
@@ -452,7 +452,7 @@ struct OrderPage {
         .fontWeight(FontWeight.Bold)
         .fontColor('#FFFFFF')
         .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-        .backgroundColor('#8B5E3C')
+        .backgroundColor('#347CBF')
         .borderRadius(16)
     }
     .width('100%')
@@ -473,7 +473,7 @@ struct OrderPage {
       Text('取餐方式')
         .fontSize(22)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#2E2118')
+        .fontColor('#113B5F')
 
       Row() {
         this.TakeWayItem('到店自取', '预计 10-15 分钟完成制作')
@@ -501,11 +501,11 @@ struct OrderPage {
       Text(title)
         .fontSize(17)
         .fontWeight(FontWeight.Bold)
-        .fontColor(this.takeWay === title ? '#FFFFFF' : '#2E2118')
+        .fontColor(this.takeWay === title ? '#FFFFFF' : '#113B5F')
 
       Text(desc)
         .fontSize(11)
-        .fontColor(this.takeWay === title ? '#F7E6D3' : '#9A7B60')
+        .fontColor(this.takeWay === title ? '#F7E6D3' : '#6B8195')
         .margin({ top: 6 })
         .maxLines(2)
     }
@@ -513,7 +513,7 @@ struct OrderPage {
     .height(90)
     .padding(14)
     .margin({ right: title === '到店自取' ? 10 : 0 })
-    .backgroundColor(this.takeWay === title ? '#8B5E3C' : '#F8F4EF')
+    .backgroundColor(this.takeWay === title ? '#347CBF' : '#DFF0FF')
     .borderRadius(22)
     .justifyContent(FlexAlign.Center)
     .alignItems(HorizontalAlign.Start)
@@ -528,14 +528,14 @@ struct OrderPage {
       Text('商品明细')
         .fontSize(22)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#2E2118')
+        .fontColor('#113B5F')
         .layoutWeight(1)
 
       Text(this.cartCount.toString() + ' 件商品')
         .fontSize(14)
-        .fontColor('#8B5E3C')
+        .fontColor('#347CBF')
         .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-        .backgroundColor('#F6E5D2')
+        .backgroundColor('#DFF0FF')
         .borderRadius(15)
     }
     .width('100%')
@@ -556,7 +556,7 @@ struct OrderPage {
           Text(item.name)
             .fontSize(17)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#113B5F')
             .layoutWeight(1)
             .maxLines(1)
             .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -564,13 +564,13 @@ struct OrderPage {
           Text('￥' + item.price.toString())
             .fontSize(17)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#D35400')
+            .fontColor('#347CBF')
         }
         .width('100%')
 
         Text(this.getSpecText(item))
           .fontSize(12)
-          .fontColor('#9A7B60')
+          .fontColor('#6B8195')
           .margin({ top: 6 })
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
@@ -578,9 +578,9 @@ struct OrderPage {
         Row() {
           Text(item.category)
             .fontSize(12)
-            .fontColor('#8B5E3C')
+            .fontColor('#347CBF')
             .padding({ left: 10, right: 10, top: 4, bottom: 4 })
-            .backgroundColor('#F6E5D2')
+            .backgroundColor('#DFF0FF')
             .borderRadius(12)
 
           Blank()
@@ -588,7 +588,7 @@ struct OrderPage {
           Text('x' + item.count.toString())
             .fontSize(15)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#2E2118')
+            .fontColor('#113B5F')
         }
         .width('100%')
         .margin({ top: 8 })
@@ -616,7 +616,7 @@ struct OrderPage {
       Text('订单备注')
         .fontSize(22)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#2E2118')
+        .fontColor('#113B5F')
 
       TextInput({
         placeholder: '例如：不要吸管、分开打包、加一份餐具',
@@ -625,9 +625,9 @@ struct OrderPage {
         .width('100%')
         .height(52)
         .fontSize(15)
-        .fontColor('#2E2118')
+        .fontColor('#113B5F')
         .placeholderColor('#B9A38F')
-        .backgroundColor('#F8F4EF')
+        .backgroundColor('#DFF0FF')
         .borderRadius(18)
         .padding({ left: 14, right: 14 })
         .margin({ top: 14 })
@@ -654,7 +654,7 @@ struct OrderPage {
       Text('支付方式')
         .fontSize(22)
         .fontWeight(FontWeight.Bold)
-        .fontColor('#2E2118')
+        .fontColor('#113B5F')
 
       this.PayWayItem('微信支付', '推荐使用，方便快捷')
       this.PayWayItem('支付宝支付', '安全支付，快速完成')
@@ -680,11 +680,11 @@ struct OrderPage {
         Text(title)
           .fontSize(17)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
 
         Text(desc)
           .fontSize(12)
-          .fontColor('#9A7B60')
+          .fontColor('#6B8195')
           .margin({ top: 5 })
       }
       .layoutWeight(1)
@@ -701,12 +701,12 @@ struct OrderPage {
       .width(26)
       .height(26)
       .borderRadius(13)
-      .backgroundColor(this.payWay === title ? '#8B5E3C' : '#F6E5D2')
+      .backgroundColor(this.payWay === title ? '#347CBF' : '#DFF0FF')
     }
     .width('100%')
     .padding(14)
     .margin({ top: 12 })
-    .backgroundColor('#F8F4EF')
+    .backgroundColor('#DFF0FF')
     .borderRadius(20)
     .onClick(() => {
       this.payWay = title
@@ -719,24 +719,24 @@ struct OrderPage {
       Row() {
         Text('商品数量')
           .fontSize(15)
-          .fontColor('#7A6251')
+          .fontColor('#6B8195')
           .layoutWeight(1)
 
         Text(this.cartCount.toString() + ' 件')
           .fontSize(15)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
       }
       .width('100%')
 
       Row() {
         Text('商品金额')
           .fontSize(15)
-          .fontColor('#7A6251')
+          .fontColor('#6B8195')
           .layoutWeight(1)
 
         Text('￥' + this.cartTotal.toString())
           .fontSize(15)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
       }
       .width('100%')
       .margin({ top: 12 })
@@ -745,12 +745,12 @@ struct OrderPage {
         Column() {
           Text('优惠券')
             .fontSize(15)
-            .fontColor('#7A6251')
+            .fontColor('#6B8195')
 
           if (this.selectedCouponTitle !== '') {
             Text(this.selectedCouponTitle)
               .fontSize(12)
-              .fontColor('#9A7B60')
+              .fontColor('#6B8195')
               .margin({ top: 4 })
           }
         }
@@ -765,9 +765,9 @@ struct OrderPage {
         } else {
           Text(this.selectedCouponMoney > 0 ? '暂不可用' : '去选择')
             .fontSize(14)
-            .fontColor('#8B5E3C')
+            .fontColor('#347CBF')
             .padding({ left: 12, right: 12, top: 5, bottom: 5 })
-            .backgroundColor('#F6E5D2')
+            .backgroundColor('#DFF0FF')
             .borderRadius(14)
         }
       }
@@ -780,7 +780,7 @@ struct OrderPage {
       if (this.selectedCouponMoney > 0 && this.cartTotal < this.selectedCouponLimit) {
         Text('当前商品金额不足，满 ' + this.selectedCouponLimit.toString() + ' 元才可使用该优惠券')
           .fontSize(12)
-          .fontColor('#D35400')
+          .fontColor('#347CBF')
           .margin({ top: 8 })
           .width('100%')
       }
@@ -793,13 +793,13 @@ struct OrderPage {
         Text('实付合计')
           .fontSize(18)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#2E2118')
+          .fontColor('#113B5F')
           .layoutWeight(1)
 
         Text('￥' + this.getFinalPrice().toString())
           .fontSize(28)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#D35400')
+          .fontColor('#347CBF')
       }
       .width('100%')
     }
@@ -822,12 +822,12 @@ struct OrderPage {
       Column() {
         Text('实付')
           .fontSize(14)
-          .fontColor('#8B6F58')
+          .fontColor('#6B8195')
 
         Text('￥' + this.getFinalPrice().toString())
           .fontSize(28)
           .fontWeight(FontWeight.Bold)
-          .fontColor('#D35400')
+          .fontColor('#347CBF')
           .margin({ top: 2 })
       }
       .alignItems(HorizontalAlign.Start)
@@ -840,7 +840,7 @@ struct OrderPage {
         .fontSize(17)
         .fontWeight(FontWeight.Bold)
         .fontColor('#FFFFFF')
-        .backgroundColor(this.cartCount === 0 ? '#C9B8A6' : '#8B5E3C')
+        .backgroundColor(this.cartCount === 0 ? '#B8CDDC' : '#347CBF')
         .borderRadius(25)
         .onClick(() => {
           this.submitOrder()
