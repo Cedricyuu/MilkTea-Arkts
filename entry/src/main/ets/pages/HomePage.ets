@@ -130,7 +130,7 @@ struct HomePage {
         .borderRadius(28)
         .objectFit(ImageFit.Fill)
         .onClick(() => {
-          this.goProductBuy(26)
+          this.goProductBuy(19)
         })
 
       Image($r('app.media.ChatGPT5'))
@@ -139,7 +139,7 @@ struct HomePage {
         .borderRadius(28)
         .objectFit(ImageFit.Fill)
         .onClick(() => {
-          this.goProductBuy(6)
+          this.goProductBuy(1)
         })
 
       Image($r('app.media.ChatGPT6'))
@@ -148,7 +148,7 @@ struct HomePage {
         .borderRadius(28)
         .objectFit(ImageFit.Fill)
         .onClick(() => {
-          this.goProductBuy(4)
+          this.goProductBuy(27)
         })
     }
     .width('92%')

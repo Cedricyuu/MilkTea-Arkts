@@ -3,17 +3,6 @@ import promptAction from '@ohos.promptAction'
 import { productList, categoryList, CartItemInfo, ProductInfo, CartProductInfo, CategoryInfo, MenuParams, getProductById } from '../common/ProductData'
 
 
-
-
-
-
-
-
-
-
-
-
-
 @Entry
 @Component
 struct MenuPage {

@@ -1,16 +1,24 @@
-﻿import router from '@ohos.router'
+import router from '@ohos.router'
 import promptAction from '@ohos.promptAction'
-import { AppInfo } from '../common/AppInfo';
-interface SettingItem {
+import { AppInfo } from '../common/AppInfo'
+
+interface AssetItem {
   icon: string
-  title: string
-  desc: string
+  value: string
+  unit: string
+  label: string
 }
 
-interface CouponItem {
+interface OrderEntry {
+  icon: string
+  label: string
+  status: string
+}
+
+interface ServiceEntry {
+  icon: string
   title: string
-  desc: string
-  tag: string
+  action: string
 }
 
 interface PaidOrderInfo {
@@ -30,25 +38,39 @@ interface PaidOrderInfo {
 @Entry
 @Component
 struct MinePage {
-  @State userName: string = '小帅'
-  @State memberLevel: string = '黄金会员'
+  @State userName: string = '小陈同学'
+  @State memberLevel: string = '顶级会员'
   @State points: number = 1280
   @State couponCount: number = 5
+  @State growthValue: number = 2680
+  @State growthTarget: number = 3000
 
   @StorageLink('paidOrders') paidOrders: PaidOrderInfo[] = []
 
-  private settingList: SettingItem[] = [
-    { icon: '👤', title: '个人资料', desc: '头像、昵称、手机号' },
-    { icon: '📍', title: '收货地址', desc: '管理配送地址' },
-    { icon: '🔔', title: '消息通知', desc: '订单提醒与优惠通知' },
-    { icon: '🛡️', title: '账号安全', desc: '密码与隐私设置' },
-    { icon: '🎧', title: '客服中心', desc: '常见问题与在线客服' }
+  private getAssetList(): AssetItem[] {
+    return [
+      { icon: '🎫', value: this.couponCount.toString(), unit: '张', label: '待使用优惠券' },
+      { icon: '⭐', value: this.points.toString(), unit: '分', label: '可兑换好礼' },
+      { icon: '📋', value: this.paidOrders.length.toString(), unit: '单', label: '本月订单' }
+    ]
+  }
+
+  private orderEntries: OrderEntry[] = [
+    { icon: '💳', label: '待付款', status: 'unpaid' },
+    { icon: '☕', label: '制作中', status: 'making' },
+    { icon: '🛍', label: '待取餐', status: 'pickup' },
+    { icon: '✓', label: '已完成', status: 'done' }
   ]
 
-  private couponList: CouponItem[] = [
-    { title: '满 30 减 5', desc: '奶茶、果茶可用', tag: '可用' },
-    { title: '咖啡立减 3 元', desc: '咖啡专区专享', tag: '可用' },
-    { title: '甜品 9 折券', desc: '甜品专区专享', tag: '可用' }
+  private serviceEntries: ServiceEntry[] = [
+    { icon: '📍', title: '地址管理', action: 'address' },
+    { icon: '❤️', title: '我的收藏', action: 'favorite' },
+    { icon: '🎧', title: '联系客服', action: 'service' },
+    { icon: '🏪', title: '门店选择', action: 'store' },
+    { icon: '🧾', title: '发票助手', action: 'invoice' },
+    { icon: '🎁', title: '兑换中心', action: 'exchange' },
+    { icon: '⚙', title: '设置', action: 'settings' },
+    { icon: 'ℹ️', title: '关于我们', action: 'about' }
   ]
 
   private goHome(): void {
@@ -69,17 +91,14 @@ struct MinePage {
     })
   }
 
+  private goOrderList(): void {
+    this.showTip('全部订单')
+  }
+
   private showTip(message: string): void {
     promptAction.showToast({
       message: message
     })
-  }
-
-  private isCouponText(title: string, desc: string): boolean {
-    return title.includes('优惠') ||
-    title.includes('券') ||
-    desc.includes('优惠') ||
-    desc.includes('券')
   }
 
   build() {
@@ -89,11 +108,10 @@ struct MinePage {
           this.TopArea()
           this.UserCard()
           this.MemberCard()
-          this.DataCard()
-          this.OrderRecordCard()
-          this.CouponCard()
-          this.PointCard()
-          this.SettingCard()
+          this.AssetCard()
+          this.OrderCard()
+          this.BenefitCard()
+          this.ServiceCard()
           this.AppVersionFooter()
 
           Blank()
@@ -130,72 +148,72 @@ struct MinePage {
       Stack({ alignContent: Alignment.Center }) {
         Text('⚙')
           .fontSize(22)
-          .fontColor('#2B526F')
+          .fontColor('#6B8195')
       }
       .width(46)
       .height(46)
       .borderRadius(23)
       .backgroundColor('#FFFFFF')
       .shadow({
-        radius: 10,
-        color: '#12000000',
+        radius: 8,
+        color: '#10000000',
         offsetX: 0,
-        offsetY: 4
+        offsetY: 3
       })
       .onClick(() => {
-        this.showTip('进入设置')
+        this.showTip('设置')
       })
     }
     .width('100%')
-    .padding({ left: 22, right: 22, top: 34, bottom: 12 })
+    .padding({ left: 18, right: 18, top: 34, bottom: 16 })
   }
 
   @Builder
   UserCard() {
     Row() {
       Stack({ alignContent: Alignment.Center }) {
-        Image($r('app.media.mine'))
-          .width(70)
-          .height(70)
+        Image(('app.media.mine'))
+          .width(64)
+          .height(64)
           .objectFit(ImageFit.Cover)
-          .borderRadius(35)
+          .borderRadius(32)
       }
-      .width(82)
-      .height(82)
-      .borderRadius(41)
-      .backgroundColor('#DFF0FF')
+      .width(74)
+      .height(74)
+      .borderRadius(37)
+      .backgroundColor('#FFFFFF')
       .border({
         width: 3,
-        color: '#FFFFFF'
+        color: '#D8EAF7'
       })
       .shadow({
-        radius: 12,
-        color: '#16000000',
+        radius: 8,
+        color: '#10000000',
         offsetX: 0,
-        offsetY: 5
+        offsetY: 3
       })
 
       Column() {
         Row() {
           Text(this.userName)
-            .fontSize(23)
+            .fontSize(22)
             .fontWeight(FontWeight.Bold)
             .fontColor('#113B5F')
 
           Text(this.memberLevel)
             .fontSize(12)
-            .fontColor('#FFFFFF')
-            .fontWeight(FontWeight.Bold)
-            .padding({ left: 10, right: 10, top: 4, bottom: 4 })
-            .backgroundColor('#347CBF')
-            .borderRadius(13)
+            .fontColor('#347CBF')
+            .fontWeight(FontWeight.Medium)
+            .padding({ left: 10, right: 10, top: 3, bottom: 3 })
+            .backgroundColor('#DFF0FF')
+            .borderRadius(12)
             .margin({ left: 10 })
         }
 
-        Text('欢迎回来，今天也要喝一杯喜欢的奶茶')
+        Text('欢迎回来，今天也要喝一杯喜欢的' + ' ☕')
           .fontSize(13)
           .fontColor('#6B8195')
-          .margin({ top: 8 })
+          .margin({ top: 6 })
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
       }
@@ -204,22 +222,19 @@ struct MinePage {
       .alignItems(HorizontalAlign.Start)
 
       Text('>')
-        .fontSize(22)
+        .fontSize(20)
         .fontColor('#9AADBD')
     }
     .width('92%')
     .padding(18)
-    .margin({ left: 16, right: 16, top: 12 })
+    .margin({ left: 16, right: 16, top: 4 })
     .backgroundColor('#FFFFFF')
-    .borderRadius(28)
+    .borderRadius(24)
     .shadow({
-      radius: 14,
-      color: '#12000000',
+      radius: 8,
+      color: '#0A000000',
       offsetX: 0,
-      offsetY: 6
-    })
-    .onClick(() => {
-      this.showTip('查看个人资料')
+      offsetY: 2
     })
   }
 
@@ -229,69 +244,104 @@ struct MinePage {
       Row() {
         Column() {
           Text('Milk Tea 会员卡')
-            .fontSize(21)
+            .fontSize(18)
             .fontWeight(FontWeight.Bold)
-            .fontColor('#FFF5EA')
+            .fontColor('#FFFFFF')
 
-          Text('黄金会员 · 享专属优惠')
-            .fontSize(13)
-            .fontColor('#DFF0FF')
-            .margin({ top: 6 })
+          Text('今日下单可累积成长值')
+            .fontSize(12)
+            .fontColor('#B8D6F0')
+            .margin({ top: 4 })
         }
         .layoutWeight(1)
         .alignItems(HorizontalAlign.Start)
 
         Text('会员中心')
           .fontSize(13)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#347CBF')
-          .padding({ left: 13, right: 13, top: 7, bottom: 7 })
-          .backgroundColor('#DFF0FF')
+          .fontColor('#FFFFFF')
+          .fontWeight(FontWeight.Medium)
+          .padding({ left: 14, right: 14, top: 6, bottom: 6 })
+          .backgroundColor('#FFFFFF22')
           .borderRadius(16)
           .onClick(() => {
-            this.goCoupon()
+            this.showTip('会员中心暂未开放')
           })
       }
       .width('100%')
 
+      Column() {
+        Row() {
+          Text('成长值')
+            .fontSize(13)
+            .fontColor('#FFFFFF')
+            .fontWeight(FontWeight.Medium)
+
+          Blank()
+
+          Text(this.growthValue.toString() + ' / ' + this.growthTarget.toString())
+            .fontSize(13)
+            .fontColor('#B8D6F0')
+        }
+        .width('100%')
+
+        Progress({
+          value: this.growthValue,
+          total: this.growthTarget,
+          type: ProgressType.Linear
+        })
+          .width('100%')
+          .height(6)
+          .margin({ top: 10, bottom: 8 })
+          .color('#FFFFFF')
+          .backgroundColor('#FFFFFF33')
+          .style({ strokeWidth: 6, strokeRadius: 3 })
+
+        Text('距离铂金会员还差 ' + (this.growthTarget - this.growthValue).toString() + ' 成长值')
+          .fontSize(12)
+          .fontColor('#B8D6F0')
+          .width('100%')
+      }
+      .width('100%')
+      .margin({ top: 20 })
+
       Row() {
         Column() {
+          Text(this.growthValue.toString())
+            .fontSize(28)
+            .fontWeight(FontWeight.Bold)
+            .fontColor('#FFFFFF')
+
           Text('成长值')
             .fontSize(12)
-            .fontColor('#DFF0FF')
-
-          Text('2680')
-            .fontSize(24)
-            .fontWeight(FontWeight.Bold)
-            .fontColor('#FFFFFF')
+            .fontColor('#B8D6F0')
             .margin({ top: 4 })
         }
         .alignItems(HorizontalAlign.Start)
         .layoutWeight(1)
 
         Column() {
+          Text('8 项')
+            .fontSize(28)
+            .fontWeight(FontWeight.Bold)
+            .fontColor('#FFFFFF')
+
           Text('本月权益')
             .fontSize(12)
-            .fontColor('#DFF0FF')
-
-          Text('8 项')
-            .fontSize(24)
-            .fontWeight(FontWeight.Bold)
-            .fontColor('#FFFFFF')
+            .fontColor('#B8D6F0')
             .margin({ top: 4 })
         }
         .alignItems(HorizontalAlign.Start)
         .layoutWeight(1)
 
         Column() {
-          Text('已下单')
-            .fontSize(12)
-            .fontColor('#DFF0FF')
-
           Text(this.paidOrders.length.toString() + ' 单')
-            .fontSize(24)
+            .fontSize(28)
             .fontWeight(FontWeight.Bold)
             .fontColor('#FFFFFF')
+
+          Text('已下单')
+            .fontSize(12)
+            .fontColor('#B8D6F0')
             .margin({ top: 4 })
         }
         .alignItems(HorizontalAlign.Start)
@@ -301,441 +351,242 @@ struct MinePage {
       .margin({ top: 24 })
     }
     .width('92%')
-    .padding(22)
+    .padding({ left: 22, right: 22, top: 22, bottom: 22 })
     .margin({ left: 16, right: 16, top: 18 })
-    .backgroundColor('#347CBF')
-    .borderRadius(30)
+    .borderRadius(24)
+    .linearGradient({
+      angle: 135,
+      colors: [['#347CBF', 0], ['#1A5F8A', 0.5], ['#116AA5', 1]]
+    })
     .shadow({
-      radius: 16,
-      color: '#22000000',
+      radius: 12,
+      color: '#18000000',
       offsetX: 0,
-      offsetY: 8
+      offsetY: 4
     })
   }
 
   @Builder
-  DataCard() {
+  AssetCard() {
     Row() {
-      this.DataItem('优惠券', this.couponCount.toString(), '张', true)
-      this.DataItem('积分', this.points.toString(), '分', false)
-      this.DataItem('订单', this.paidOrders.length.toString(), '单', false)
+      ForEach(this.getAssetList(), (item: AssetItem) => {
+        Column() {
+          Text(item.icon)
+            .fontSize(26)
+            .margin({ bottom: 8 })
+
+          Row() {
+            Text(item.value)
+              .fontSize(26)
+              .fontWeight(FontWeight.Bold)
+              .fontColor('#113B5F')
+
+            Text(item.unit)
+              .fontSize(14)
+              .fontColor('#6B8195')
+              .margin({ left: 2, top: 8 })
+          }
+
+          Text(item.label)
+            .fontSize(12)
+            .fontColor('#9AADBD')
+            .margin({ top: 6 })
+        }
+        .layoutWeight(1)
+        .justifyContent(FlexAlign.Center)
+        .onClick(() => {
+          if (item.label.includes('优惠券')) {
+            this.goCoupon()
+          } else {
+            this.showTip(item.label)
+          }
+        })
+      }, (item: AssetItem) => item.label)
     }
     .width('92%')
     .padding({ top: 18, bottom: 18 })
     .margin({ left: 16, right: 16, top: 18 })
     .backgroundColor('#FFFFFF')
-    .borderRadius(26)
+    .borderRadius(24)
     .shadow({
-      radius: 12,
-      color: '#12000000',
+      radius: 8,
+      color: '#0A000000',
       offsetX: 0,
-      offsetY: 5
+      offsetY: 2
     })
   }
 
   @Builder
-  DataItem(title: string, value: string, unit: string, isCoupon: boolean) {
-    Column() {
-      Row() {
-        Text(value)
-          .fontSize(24)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#347CBF')
-
-        Text(unit)
-          .fontSize(12)
-          .fontColor('#6B8195')
-          .margin({ left: 2, top: 8 })
-      }
-
-      Text(title)
-        .fontSize(13)
-        .fontColor('#2B526F')
-        .margin({ top: 6 })
-    }
-    .layoutWeight(1)
-    .justifyContent(FlexAlign.Center)
-    .onClick(() => {
-      if (isCoupon) {
-        this.goCoupon()
-      } else {
-        this.showTip(title)
-      }
-    })
-  }
-
-  @Builder
-  OrderRecordCard() {
+  OrderCard() {
     Column() {
       Row() {
         Text('我的订单')
-          .fontSize(22)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#113B5F')
-          .layoutWeight(1)
-
-        Text(this.paidOrders.length.toString() + ' 单')
-          .fontSize(14)
-          .fontColor('#347CBF')
-          .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-          .backgroundColor('#DFF0FF')
-          .borderRadius(15)
-      }
-      .width('100%')
-      .margin({ bottom: 14 })
-
-      if (this.paidOrders.length === 0) {
-        Column() {
-          Text('🧾')
-            .fontSize(40)
-
-          Text('暂无已支付订单')
-            .fontSize(18)
-            .fontWeight(FontWeight.Bold)
-            .fontColor('#113B5F')
-            .margin({ top: 12 })
-
-          Text('支付完成后会在这里显示取餐号或快递号')
-            .fontSize(13)
-            .fontColor('#6B8195')
-            .margin({ top: 6 })
-        }
-        .width('100%')
-        .height(150)
-        .justifyContent(FlexAlign.Center)
-      } else {
-        ForEach(this.paidOrders, (item: PaidOrderInfo) => {
-          this.OrderRecordItem(item)
-        }, (item: PaidOrderInfo) => item.orderNo)
-      }
-    }
-    .width('92%')
-    .padding(18)
-    .margin({ left: 16, right: 16, top: 18 })
-    .backgroundColor('#FFFFFF')
-    .borderRadius(26)
-    .shadow({
-      radius: 12,
-      color: '#12000000',
-      offsetX: 0,
-      offsetY: 5
-    })
-  }
-
-  @Builder
-  OrderRecordItem(item: PaidOrderInfo) {
-    Column() {
-      Row() {
-        Text(item.takeWay === '到店自取' ? '到店自取' : '外卖配送')
-          .fontSize(14)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#FFFFFF')
-          .padding({ left: 10, right: 10, top: 5, bottom: 5 })
-          .backgroundColor(item.takeWay === '到店自取' ? '#347CBF' : '#347CBF')
-          .borderRadius(14)
-
-        Blank()
-
-        Text('已支付')
-          .fontSize(13)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#2E9D52')
-      }
-      .width('100%')
-
-      Text(item.productText)
-        .fontSize(16)
-        .fontWeight(FontWeight.Bold)
-        .fontColor('#113B5F')
-        .margin({ top: 12 })
-        .width('100%')
-        .maxLines(1)
-        .textOverflow({ overflow: TextOverflow.Ellipsis })
-
-      Text('订单编号：' + item.orderNo)
-        .fontSize(12)
-        .fontColor('#6B8195')
-        .margin({ top: 6 })
-        .width('100%')
-
-      if (item.takeWay === '到店自取') {
-        Row() {
-          Text('取餐号')
-            .fontSize(14)
-            .fontColor('#6B8195')
-            .layoutWeight(1)
-
-          Text(item.pickupNo)
-            .fontSize(24)
-            .fontWeight(FontWeight.Bold)
-            .fontColor('#347CBF')
-        }
-        .width('100%')
-        .margin({ top: 12 })
-      } else {
-        Row() {
-          Text('快递号')
-            .fontSize(14)
-            .fontColor('#6B8195')
-            .layoutWeight(1)
-
-          Text(item.expressNo)
-            .fontSize(16)
-            .fontWeight(FontWeight.Bold)
-            .fontColor('#347CBF')
-        }
-        .width('100%')
-        .margin({ top: 12 })
-      }
-
-      Row() {
-        Text(item.createTime)
-          .fontSize(12)
-          .fontColor('#6B8195')
-          .layoutWeight(1)
-
-        Text('实付 ￥' + item.finalMoney.toString())
-          .fontSize(16)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#347CBF')
-      }
-      .width('100%')
-      .margin({ top: 12 })
-    }
-    .width('100%')
-    .padding(14)
-    .margin({ bottom: 12 })
-    .backgroundColor('#DFF0FF')
-    .borderRadius(20)
-  }
-
-  @Builder
-  CouponCard() {
-    Column() {
-      Row() {
-        Text('我的优惠券')
-          .fontSize(22)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#113B5F')
-          .layoutWeight(1)
-          .onClick(() => {
-            this.goCoupon()
-          })
-
-        Text('全部')
-          .fontSize(14)
-          .fontColor('#347CBF')
-          .onClick(() => {
-            this.goCoupon()
-          })
-      }
-      .width('100%')
-      .margin({ bottom: 14 })
-
-      ForEach(this.couponList, (item: CouponItem) => {
-        this.CouponItemCard(item)
-      }, (item: CouponItem) => item.title)
-    }
-    .width('92%')
-    .padding(18)
-    .margin({ left: 16, right: 16, top: 18 })
-    .backgroundColor('#FFFFFF')
-    .borderRadius(26)
-    .shadow({
-      radius: 12,
-      color: '#12000000',
-      offsetX: 0,
-      offsetY: 5
-    })
-    .onClick(() => {
-      this.goCoupon()
-    })
-  }
-
-  @Builder
-  CouponItemCard(item: CouponItem) {
-    Row() {
-      Column() {
-        Text(item.title)
-          .fontSize(18)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#113B5F')
-
-        Text(item.desc)
-          .fontSize(12)
-          .fontColor('#6B8195')
-          .margin({ top: 6 })
-      }
-      .layoutWeight(1)
-      .alignItems(HorizontalAlign.Start)
-
-      Text(item.tag)
-        .fontSize(13)
-        .fontWeight(FontWeight.Bold)
-        .fontColor('#FFFFFF')
-        .padding({ left: 12, right: 12, top: 6, bottom: 6 })
-        .backgroundColor('#347CBF')
-        .borderRadius(16)
-    }
-    .width('100%')
-    .padding(14)
-    .margin({ bottom: 12 })
-    .backgroundColor('#DFF0FF')
-    .borderRadius(20)
-    .onClick(() => {
-      this.goCoupon()
-    })
-  }
-
-  @Builder
-  PointCard() {
-    Column() {
-      Row() {
-        Column() {
-          Text('我的积分')
-            .fontSize(22)
-            .fontWeight(FontWeight.Bold)
-            .fontColor('#113B5F')
-
-          Text('积分可兑换饮品券和甜品券')
-            .fontSize(13)
-            .fontColor('#6B8195')
-            .margin({ top: 6 })
-            .onClick(() => {
-              this.goCoupon()
-            })
-        }
-        .layoutWeight(1)
-        .alignItems(HorizontalAlign.Start)
-
-        Text(this.points.toString())
-          .fontSize(30)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#347CBF')
-      }
-      .width('100%')
-
-      Row() {
-        Text('签到赚积分')
-          .fontSize(15)
-          .fontColor('#2B526F')
-          .layoutWeight(1)
-
-        Button('立即签到')
-          .width(100)
-          .height(38)
-          .fontSize(14)
-          .fontWeight(FontWeight.Bold)
-          .fontColor('#FFFFFF')
-          .backgroundColor('#347CBF')
-          .borderRadius(19)
-          .onClick(() => {
-            this.points += 20
-            this.showTip('签到成功，积分 +20')
-          })
-      }
-      .width('100%')
-      .padding(14)
-      .margin({ top: 16 })
-      .backgroundColor('#DFF0FF')
-      .borderRadius(20)
-    }
-    .width('92%')
-    .padding(18)
-    .margin({ left: 16, right: 16, top: 18 })
-    .backgroundColor('#FFFFFF')
-    .borderRadius(26)
-    .shadow({
-      radius: 12,
-      color: '#12000000',
-      offsetX: 0,
-      offsetY: 5
-    })
-  }
-
-  @Builder
-  SettingCard() {
-    Column() {
-      Text('设置')
-        .fontSize(22)
-        .fontWeight(FontWeight.Bold)
-        .fontColor('#113B5F')
-        .width('100%')
-        .margin({ bottom: 12 })
-
-      ForEach(this.settingList, (item: SettingItem) => {
-        this.SettingItemCard(item)
-      }, (item: SettingItem) => item.title)
-    }
-    .width('92%')
-    .padding(18)
-    .margin({ left: 16, right: 16, top: 18 })
-    .backgroundColor('#FFFFFF')
-    .borderRadius(26)
-    .shadow({
-      radius: 12,
-      color: '#12000000',
-      offsetX: 0,
-      offsetY: 5
-    })
-  }
-
-  @Builder
-  SettingItemCard(item: SettingItem) {
-    Row() {
-      Stack({ alignContent: Alignment.Center }) {
-        Text(item.icon)
           .fontSize(20)
-      }
-      .width(42)
-      .height(42)
-      .borderRadius(21)
-      .backgroundColor('#DFF0FF')
+          .fontWeight(FontWeight.Bold)
+          .fontColor('#113B5F')
+          .layoutWeight(1)
 
+        Text('全部订单 >')
+          .fontSize(13)
+          .fontColor('#6B8195')
+          .onClick(() => {
+            this.goOrderList()
+          })
+      }
+      .width('100%')
+      .margin({ bottom: 16 })
+
+      Row() {
+        ForEach(this.orderEntries, (item: OrderEntry) => {
+          Column() {
+            Stack({ alignContent: Alignment.Center }) {
+              Text(item.icon)
+                .fontSize(24)
+            }
+            .width(50)
+            .height(50)
+            .borderRadius(25)
+            .backgroundColor('#DFF0FF')
+            .margin({ bottom: 8 })
+
+            Text(item.label)
+              .fontSize(13)
+              .fontColor('#2B526F')
+          }
+          .layoutWeight(1)
+          .justifyContent(FlexAlign.Center)
+          .onClick(() => {
+            this.showTip(item.label)
+          })
+        }, (item: OrderEntry) => item.status)
+      }
+      .width('100%')
+    }
+    .width('92%')
+    .padding(18)
+    .margin({ left: 16, right: 16, top: 18 })
+    .backgroundColor('#FFFFFF')
+    .borderRadius(24)
+    .shadow({
+      radius: 8,
+      color: '#0A000000',
+      offsetX: 0,
+      offsetY: 2
+    })
+  }
+
+  @Builder
+  BenefitCard() {
+    Row() {
       Column() {
-        Text(item.title)
+        Text('今日权益')
           .fontSize(16)
           .fontWeight(FontWeight.Bold)
           .fontColor('#113B5F')
+          .margin({ bottom: 6 })
 
-        Text(item.desc)
-          .fontSize(12)
+        Text('今日下单可获得 2 倍积分')
+          .fontSize(13)
+          .fontColor('#6B8195')
+
+        Text('会员专享：第 2 杯 7 折')
+          .fontSize(13)
           .fontColor('#6B8195')
           .margin({ top: 4 })
       }
       .layoutWeight(1)
-      .margin({ left: 12 })
       .alignItems(HorizontalAlign.Start)
 
-      Text('>')
-        .fontSize(20)
-        .fontColor('#9AADBD')
+      Button('去点一杯')
+        .width(90)
+        .height(36)
+        .fontSize(14)
+        .fontWeight(FontWeight.Medium)
+        .fontColor('#FFFFFF')
+        .backgroundColor('#347CBF')
+        .borderRadius(18)
+        .onClick(() => {
+          this.goMenu()
+        })
     }
-    .width('100%')
-    .padding({ top: 12, bottom: 12 })
-    .onClick(() => {
-      if (this.isCouponText(item.title, item.desc)) {
-        this.goCoupon()
-      } else {
-        this.showTip(item.title)
-      }
+    .width('92%')
+    .padding(18)
+    .margin({ left: 16, right: 16, top: 18 })
+    .backgroundColor('#FFFFFF')
+    .borderRadius(24)
+    .shadow({
+      radius: 8,
+      color: '#0A000000',
+      offsetX: 0,
+      offsetY: 2
     })
   }
+
+  @Builder
+  ServiceCard() {
+    Column() {
+      Text('常用服务')
+        .fontSize(20)
+        .fontWeight(FontWeight.Bold)
+        .fontColor('#113B5F')
+        .width('100%')
+        .margin({ bottom: 14 })
+
+      Grid() {
+        ForEach(this.serviceEntries, (item: ServiceEntry) => {
+          GridItem() {
+            Column() {
+              Stack({ alignContent: Alignment.Center }) {
+                Text(item.icon)
+                  .fontSize(24)
+              }
+              .width(48)
+              .height(48)
+              .borderRadius(24)
+              .backgroundColor('#DFF0FF')
+              .margin({ bottom: 8 })
+
+              Text(item.title)
+                .fontSize(13)
+                .fontColor('#2B526F')
+            }
+            .width('100%')
+            .padding({ top: 8, bottom: 8 })
+            .justifyContent(FlexAlign.Center)
+            .onClick(() => {
+              this.showTip(item.title)
+            })
+          }
+        }, (item: ServiceEntry) => item.action)
+      }
+      .columnsTemplate('1fr 1fr 1fr 1fr')
+      .rowsTemplate('1fr 1fr')
+      .width('100%')
+      .height(180)
+    }
+    .width('92%')
+    .padding(18)
+    .margin({ left: 16, right: 16, top: 18 })
+    .backgroundColor('#FFFFFF')
+    .borderRadius(24)
+    .shadow({
+      radius: 8,
+      color: '#0A000000',
+      offsetX: 0,
+      offsetY: 2
+    })
+  }
+
   @Builder
   AppVersionFooter() {
     Column() {
-      Text(`${AppInfo.APP_NAME} v${AppInfo.VERSION}`)
+      Text(AppInfo.APP_NAME + ' v' + AppInfo.VERSION)
         .fontSize(12)
-        .fontColor('#6B8195')
+        .fontColor('#9AADBD')
 
       Text(AppInfo.BUILD_ID)
         .fontSize(10)
-        .fontColor('#9AADBD')
-        .margin({ top: 4 })
-
-      Text(AppInfo.BUNDLE_NAME)
-        .fontSize(10)
-        .fontColor('#9AADBD')
+        .fontColor('#C8D4E0')
         .margin({ top: 4 })
     }
     .width('100%')
