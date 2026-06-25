@@ -18,3 +18,23 @@ Thumbs.db
 
 # Local config
 local.properties
+# HarmonyOS / DevEco
+build/
+.preview/
+.cxx/
+.externalNativeBuild/
+
+# dependencies
+oh_modules/
+node_modules/
+
+# IDE
+.idea/
+.vscode/
+
+# system
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
